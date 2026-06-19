@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from "react"; // Mengimpor React dan hooks dasar untuk manajemen state
 // Mengimpor sub-komponen utama aplikasi
-import { SearchBar } from "./components/SearchBar";
 import { MindMapCanvas } from "./components/MindMapCanvas";
 // Mengimpor data workflow mentah dan utilitas flatting
 import { workflowData, getFlattenedStages } from "./data/workflowData";
@@ -27,9 +26,6 @@ export default function App() {
     return savedTheme === "dark" || (!savedTheme && window.matchMedia("(prefers-color-scheme: dark)").matches);
   });
 
-  // State pencarian teks dari input SearchBar
-  const [searchQuery, setSearchQuery] = useState("");
-  
   // State indeks tahapan aktif saat ini (0 sampai 14)
   const [currentStageIndex, setCurrentStageIndex] = useState(0);
 
@@ -75,26 +71,6 @@ export default function App() {
     };
   }, [stages.length]); // Memantau perubahan panjang list stages
 
-  // Efek samping untuk mendeteksi pencarian kueri dan melompatkan halaman secara otomatis
-  useEffect(() => {
-    // Abaikan jika kolom pencarian kosong
-    if (!searchQuery.trim()) return;
-    
-    // Standardisasi kueri teks
-    const query = searchQuery.toLowerCase();
-    
-    // Cari kecocokan stage pertama berdasarkan judul
-    const matchedIndex = stages.findIndex((stage) => 
-      stage.title.toLowerCase().includes(query)
-    );
-
-    // Jika ditemukan indeks yang cocok
-    if (matchedIndex !== -1) {
-      // Atur indeks aktif langsung ke stage yang cocok tersebut
-      setCurrentStageIndex(matchedIndex);
-    }
-  }, [searchQuery]); // Dipicu setiap kali input pencarian berubah
-
   // Fungsi toggle tema gelap/terang secara manual
   const toggleTheme = () => {
     // Membalik nilai state isDarkMode
@@ -108,9 +84,9 @@ export default function App() {
       
       {/* 
         HEADER UTAMA APLIKASI
-        Tinggi diatur statis 7rem (70px) agar sisa tinggi 100vh dialokasikan penuh untuk konten utama.
+        Tinggi diatur statis 4rem agar sisa tinggi 100vh dialokasikan penuh untuk konten utama.
       */}
-      <header className="h-[7rem] w-full flex items-center justify-between px-6 sm:px-12 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md z-10 transition-colors duration-300">
+      <header className="h-[4rem] w-full flex items-center justify-between px-6 sm:px-12 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md z-10 transition-colors duration-300">
         
         {/* Sisi Kiri: Judul Website / Logo */}
         <div className="flex items-center gap-3">
@@ -120,19 +96,8 @@ export default function App() {
           </h1>
         </div>
 
-        {/* Sisi Tengah: SearchBar */}
-        <div className="flex-1 max-w-[45rem] mx-4">
-          <SearchBar searchQuery={searchQuery} setSearchQuery={setSearchQuery} />
-        </div>
-
-        {/* Sisi Kanan: Kontrol Tema dan Badge Status */}
+        {/* Sisi Kanan: Kontrol Tema */}
         <div className="flex items-center gap-4">
-          {/* Badge Presentasi */}
-          <span className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 text-[1.1rem] font-bold rounded-lg bg-indigo-50 dark:bg-indigo-950/30 text-indigo-600 dark:text-indigo-400">
-            <span className="w-2.5 h-2.5 rounded-full bg-indigo-500 animate-pulse" />
-            Interactive Mindmap Slides
-          </span>
-
           {/* Tombol Pengubah Tema Terang/Gelap */}
           <button
             onClick={toggleTheme}
@@ -149,12 +114,11 @@ export default function App() {
         AREA SLIDE MINDMAP UTAMA
         Tinggi dinamis sisa dari header (100vh - 7rem).
       */}
-      <main className="flex-1 w-full h-[calc(100vh-7rem)] overflow-hidden">
+      <main className="flex-1 w-full h-[calc(100vh-4rem)] overflow-hidden">
         <MindMapCanvas
           currentStageIndex={currentStageIndex}
           setCurrentStageIndex={setCurrentStageIndex}
           isDarkMode={isDarkMode}
-          searchQuery={searchQuery}
           stages={stages}
         />
       </main>

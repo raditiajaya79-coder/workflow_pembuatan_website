@@ -184,3 +184,64 @@ body {
 .delay-300 {
   animation-delay: 300ms;
 }
+
+/* 7. Responsive Detail Cards */
+.detail-card {
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  border-left-width: 0.4rem;
+}
+
+@media (min-width: 1280px) {
+  .detail-card {
+    padding: 1rem 1.25rem;
+  }
+}
+
+.detail-card-header {
+  font-size: 0.9rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+@media (min-width: 1280px) {
+  .detail-card-header {
+    font-size: 1rem;
+  }
+}
+
+.detail-card-content {
+  font-size: 0.8rem;
+  line-height: 1.5;
+  max-height: 15rem;
+  overflow-y: auto;
+}
+
+@media (min-width: 1280px) {
+  .detail-card-content {
+    font-size: 0.85rem;
+    max-height: 20rem;
+  }
+}
+
+/* Compact prompt terminal */
+.prompt-terminal {
+  font-size: 0.75rem;
+}
+
+@media (min-width: 1280px) {
+  .prompt-terminal {
+    font-size: 0.8rem;
+  }
+}
+
+/* Scrollable detail area */
+.detail-scroll-area {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+
+.dark .detail-scroll-area {
+  scrollbar-color: #475569 transparent;
+}

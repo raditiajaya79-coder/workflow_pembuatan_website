@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <!-- Meta tag viewport wajib untuk menetapkan lebar sesuai device dan skala awal agar responsif -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Wireframe - Arsitektur Informasi Raditia Jaya</title>
+
+  <!-- Mengimpor Google Fonts Inter (untuk tipografi bersih dan bersahabat ala oktavhealth) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN SYSTEM & RESET (Aturan Responsif & Anti-Zoom Windows)
+       ========================================================================== */
+
+    /* Basis rem kalkulasi: 1rem = 10px untuk mempermudah perhitungan rasio */
+    html {
+      font-size: 62.5%;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    *,
+    *:before,
+    *:after {
+      box-sizing: inherit;
+    }
+
+    :root {
+      /* Palette warna premium Oktavhealth (Forest Green & Lavender Purple Accent) */
+      --primary-color: #064e3b;          /* Dark Forest Green (Utama) */
+      --secondary-color: #4b5563;        /* Grey 600 (Muted Body) */
+      --accent-purple: #8b5cf6;          /* Violet 500 (Pill Button & Link Accent) */
+      --accent-purple-light: #f3e8ff;    /* Violet 100 (Tag & Circle Icon Background) */
+      --background-color: #ffffff;       /* Latar belakang cerah utama */
+      --surface-color: #f9fafb;          /* Grey 50 (Latar belakang sitemap/form) */
+      --outline-color: #f3f4f6;          /* Border Grey 100 */
+      
+      /* Efek bayangan super halus (Soft Shadow) khas modern UI */
+      --shadow-sm: 0 1px 2px rgba(6, 78, 59, 0.02);
+      --shadow-md: 0 10px 25px -5px rgba(6, 78, 59, 0.05), 0 8px 16px -6px rgba(6, 78, 59, 0.05);
+      --shadow-lg: 0 20px 40px -10px rgba(6, 78, 59, 0.08), 0 10px 20px -10px rgba(6, 78, 59, 0.08);
+      
+      --transition-normal: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Mencegah scroll horizontal tak sengaja di mobile device */
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: clamp(1.4rem, 1.5vw, 1.6rem);
+      /* Fluid typography untuk body text */
+      line-height: 1.6;
+      background-color: var(--background-color);
+      color: var(--primary-color);
+      overflow-x: hidden;
+      letter-spacing: -0.01em;
+    }
+
+    /* Pembungkus container utama dengan pembatas max-width agar tidak melebar di scale besar */
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2.4rem;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      color: var(--primary-color);
+      font-weight: 700;
+      margin: 0;
+      letter-spacing: -0.02em;
+    }
+
+    /* Tag/Label Penanda Elemen Wireframe (Capsule Pill ala Oktavhealth) */
+    .wf-label {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--accent-purple);
+      text-transform: capitalize;
+      margin-bottom: 1.6rem;
+      display: inline-block;
+      padding: 0.6rem 1.6rem;
+      background-color: var(--accent-purple-light);
+      border-radius: 9999px; /* Khas pill shape */
+      border: none;
+    }
+
+    /* Placeholder Gambar (Dotted Border + Icon/Text Label) */
+    .image-placeholder {
+      background-color: var(--surface-color);
+      border: 1.5px dashed var(--outline-color);
+      border-radius: 2.4rem; /* Rounded sangat besar khas Oktavhealth */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 200px;
+      color: var(--secondary-color);
+      padding: 2rem;
+      transition: all var(--transition-normal);
+    }
+
+    .image-placeholder:hover {
+      border-color: var(--accent-purple);
+      background-color: var(--accent-purple-light);
+    }
+
+    /* ==========================================================================
+       2. TATA LETAK NAVIGASI & WIREFRAME MODAL (Navbar - Oktavhealth Green Header)
+       ========================================================================== */
+    header {
+      background-color: var(--primary-color); /* Header Hijau Gelap */
+      border-bottom: none;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 8rem;
+    }
+
+    .logo-placeholder {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: 0.02em;
+      border: 1.5px solid #ffffff;
+      padding: 0.8rem 1.6rem;
+      border-radius: 9999px; /* Pill border logo */
+      background-color: transparent;
+    }
+
+    /* Menu navigasi desktop */
+    .nav-links {
+      display: flex;
+      gap: 3.2rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: rgba(255, 255, 255, 0.8);
+      font-weight: 500;
+      font-size: 1.4rem;
+      transition: color var(--transition-normal);
+    }
+
+    .nav-links a:hover {
+      color: #ffffff;
+    }
+
+    /* Tombol Navigasi Gratis Capsule */
+    .nav-btn {
+      background-color: var(--accent-purple);
+      color: #ffffff;
+      border: none;
+      padding: 1.2rem 2.8rem;
+      border-radius: 9999px; /* Capsule pill button */
+      font-weight: 600;
+      font-size: 1.3rem;
+      cursor: pointer;
+      text-transform: capitalize;
+      transition: background-color var(--transition-normal);
+    }
+
+    .nav-btn:hover {
+      background-color: #7c3aed;
+    }
+
+    /* Tombol menu hamburger mobile */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 0.5rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0.5rem;
+    }
+
+    .hamburger span {
+      width: 2.5rem;
+      height: 0.3rem;
+      background-color: #ffffff;
+      transition: all var(--transition-normal);
+    }
+
+    .hamburger.active span:nth-child(1) {
+      transform: translateY(8px) rotate(45deg);
+    }
+
+    .hamburger.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.active span:nth-child(3) {
+      transform: translateY(-8px) rotate(-45deg);
+    }
+
+    /* ==========================================================================
+       3. SEKSI HERO (Layout Dua Kolom & Background Putih Bersih)
+       ========================================================================== */
+    .hero {
+      padding: 10rem 0;
+      background-color: #ffffff;
+      border-bottom: 1px solid var(--outline-color);
+    }
+
+    .hero-grid {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 6rem;
+      align-items: center;
+    }
+
+    .hero-content {
+      flex: 1.2 1 50rem;
+    }
+
+    .hero-image {
+      flex: 1 1 40rem;
+    }
+
+    .hero-image-wrapper {
+      position: relative;
+      background-color: var(--surface-color);
+      border-radius: 2.4rem;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--outline-color);
+      display: flex;
+      aspect-ratio: 4/3;
+    }
+
+    .hero-image-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-image-wrapper .wf-label {
+      position: absolute;
+      top: 1.6rem;
+      left: 1.6rem;
+      margin-bottom: 0;
+      z-index: 2;
+    }
+
+    .hero-title {
+      font-size: clamp(3.2rem, 5.5vw, 4.8rem);
+      /* Fluid typography */
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--primary-color);
+      margin-top: 1.6rem;
+      margin-bottom: 2.4rem;
+      letter-spacing: -0.025em;
+    }
+
+    .hero-desc {
+      font-size: clamp(1.5rem, 1.8vw, 1.8rem);
+      color: var(--secondary-color);
+      line-height: 1.7;
+      margin-bottom: 3.6rem;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 1.6rem;
+      flex-wrap: wrap;
+    }
+
+    /* Styling tombol utama & sekunder pada Hero capsule shape */
+    .hero-ctas .nav-btn {
+      background-color: var(--primary-color);
+      color: #ffffff;
+      border: none;
+      padding: 1.6rem 3.2rem;
+      border-radius: 9999px;
+      font-weight: 600;
+      font-size: 1.4rem;
+      cursor: pointer;
+      transition: background-color var(--transition-normal);
+    }
+
+    .hero-ctas .nav-btn:hover {
+      background-color: var(--accent-purple);
+    }
+
+    .hero-ctas .btn-secondary {
+      background-color: transparent;
+      color: var(--primary-color);
+      border: 2px solid var(--primary-color);
+      padding: 1.4rem 3.2rem;
+      border-radius: 9999px;
+      font-weight: 600;
+      font-size: 1.4rem;
+      cursor: pointer;
+      transition: all var(--transition-normal);
+    }
+
+    .hero-ctas .btn-secondary:hover {
+      background-color: rgba(6, 78, 59, 0.05);
+    }
+
+    /* ==========================================================================
+       4. SEKSI SITEMAP (Banner Lavender Ungu & Teks Hijau Gelap)
+       ========================================================================== */
+    .sitemap-section {
+      padding: 8rem 0;
+      background-color: #a78bfa; /* Background Lavender Ungu */
+      border-bottom: none;
+      color: var(--primary-color);
+    }
+
+    .sitemap-section .section-title {
+      color: var(--primary-color);
+      font-size: clamp(2.6rem, 4vw, 3.6rem);
+      margin-bottom: 4rem;
+    }
+
+    .sitemap-visual {
+      background-color: rgba(255, 255, 255, 0.2); /* Semi-transparan agar blending */
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 2.4rem;
+      padding: 5rem 3rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4rem;
+      box-shadow: none;
+      position: relative;
+    }
+
+    .sitemap-node {
+      background-color: #ffffff;
+      border: none;
+      padding: 1.6rem 3rem;
+      border-radius: 1.2rem;
+      font-weight: 700;
+      font-size: 1.4rem;
+      text-align: center;
+      min-width: 22rem;
+      color: var(--primary-color);
+      box-shadow: var(--shadow-sm);
+      transition: all var(--transition-normal);
+    }
+
+    .sitemap-node:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .sitemap-branches {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 3rem;
+      position: relative;
+      width: 100%;
+    }
+
+    /* Line connector sitemap berwarna putih transparan */
+    @media (min-width: 769px) {
+      .sitemap-branches::before {
+        content: "";
+        position: absolute;
+        top: -2rem;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 70%;
+        height: 2px;
+        background-color: rgba(255, 255, 255, 0.4);
+        z-index: 1;
+        display: block;
+      }
+    }
+
+    /* ==========================================================================
+       5. GRID LAYANAN (Pola Kartu Rounded Besar Khas Oktavhealth)
+       ========================================================================== */
+    .services-section {
+      padding: 10rem 0;
+      border-bottom: 1px solid var(--outline-color);
+      background-color: #ffffff;
+    }
+
+    .services-section .section-title {
+      text-align: center;
+      margin-bottom: 6rem;
+    }
+
+    .grid-layout {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(30rem, 1fr));
+      gap: 4rem;
+    }
+
+    .card {
+      background-color: #ffffff;
+      border: 1px solid var(--outline-color);
+      border-radius: 2.4rem; /* Rounded 2.4rem (Large) */
+      padding: 4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2.4rem;
+      transition: all var(--transition-normal);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--accent-purple);
+    }
+
+    /* Bulatan Ungu Icon Wrapper */
+    .card-left {
+      width: 6rem;
+      height: 6rem;
+      border-radius: 50%;
+      background-color: var(--accent-purple-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-purple);
+      font-weight: 700;
+    }
+
+    .card-right {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .card-title {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--primary-color);
+    }
+
+    .card-desc {
+      font-size: 1.4rem;
+      color: var(--secondary-color);
+      line-height: 1.6;
+    }
+
+    /* Link selengkapnya bergaya ungu */
+    .card a {
+      font-weight: 600;
+      font-size: 1.4rem;
+      color: var(--accent-purple);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-top: 1.2rem;
+      width: max-content;
+      transition: color var(--transition-normal);
+    }
+
+    .card a:hover {
+      color: var(--primary-color) !important;
+    }
+
+    /* ==========================================================================
+       6. FORMULIR PENGIRIMAN & LEADS
+       ========================================================================== */
+    .contact-section {
+      padding: 10rem 0;
+      background-color: var(--surface-color);
+      border-bottom: 1px solid var(--outline-color);
+    }
+
+    .contact-section .section-title {
+      text-align: center;
+      margin-bottom: 4.8rem;
+    }
+
+    .contact-form {
+      max-width: 600px;
+      margin: 0 auto;
+      background-color: #ffffff;
+      border: 1px solid var(--outline-color);
+      border-radius: 2.4rem; /* Rounded 2.4rem */
+      padding: 4.8rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2.4rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .form-group label {
+      font-weight: 600;
+      font-size: 1.3rem;
+      color: var(--primary-color);
+    }
+
+    .form-control {
+      padding: 1.4rem;
+      border: 1.5px solid var(--outline-color);
+      border-radius: 1.2rem; /* Rounded form fields */
+      font-family: inherit;
+      font-size: 1.4rem;
+      background-color: #fafafa;
+      color: var(--primary-color);
+      transition: all var(--transition-normal);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--accent-purple);
+      background-color: #ffffff;
+    }
+
+    /* Tombol kirim formulir Leads Capsule */
+    .contact-form .nav-btn {
+      background-color: var(--primary-color);
+      color: #ffffff;
+      border: none;
+      border-radius: 9999px;
+      font-weight: 600;
+      font-size: 1.4rem;
+      cursor: pointer;
+      transition: background-color var(--transition-normal);
+    }
+
+    .contact-form .nav-btn:hover {
+      background-color: var(--accent-purple);
+    }
+
+    /* ==========================================================================
+       7. FOOTER SEKSI
+       ========================================================================== */
+    footer {
+      background-color: #ffffff;
+      border-top: 1px solid var(--outline-color);
+      padding: 8rem 0 4rem 0;
+    }
+
+    .footer-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 4.8rem;
+      border-bottom: 1px solid var(--outline-color);
+      padding-bottom: 4.8rem;
+      margin-bottom: 3.6rem;
+    }
+
+    .footer-col {
+      flex: 1 1 200px;
+    }
+
+    .footer-col h5 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 2.4rem;
+      color: var(--primary-color);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .footer-links {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .footer-links a {
+      text-decoration: none;
+      color: var(--secondary-color);
+      font-size: 1.4rem;
+      transition: color var(--transition-normal);
+    }
+
+    .footer-links a:hover {
+      color: var(--accent-purple);
+    }
+
+    .copyright {
+      text-align: center;
+      font-size: 1.3rem;
+      color: var(--secondary-color);
+      opacity: 0.8;
+    }
+
+    /* ==========================================================================
+       8. BREAKPOINTS RESPONSIVE CUSTOM (Pendukung Mobile & Tablet)
+       ========================================================================== */
+
+    /* Breakpoint Mobile & Tablet (max-width: 768px) */
+    @media (max-width: 768px) {
+      .navbar {
+        height: 7rem;
+      }
+
+      .nav-links {
+        display: none;
+        /* Sembunyikan link navigasi desktop */
+        position: absolute;
+        top: 7.9rem;
+        left: 0;
+        width: 100%;
+        background-color: var(--primary-color);
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        flex-direction: column;
+        gap: 0;
+        box-shadow: var(--shadow-lg);
+        z-index: 99;
+      }
+
+      .nav-links.active {
+        display: flex;
+        /* Aktif jika ditrigger JS toggle hamburger */
+      }
+
+      .nav-links li {
+        width: 100%;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      }
+
+      .nav-links a {
+        display: block;
+        padding: 1.6rem 2.4rem;
+        font-size: 1.5rem;
+        color: rgba(255, 255, 255, 0.8);
+      }
+
+      .hamburger {
+        display: flex;
+        /* Tampilkan hamburger di mobile */
+      }
+
+      .navbar-desktop-btn {
+        display: none;
+        /* Sembunyikan tombol header desktop */
+      }
+
+      .hero {
+        padding: 6rem 0;
+      }
+
+      .hero-grid {
+        flex-direction: column;
+        text-align: center;
+        gap: 4rem;
+      }
+
+      .sitemap-visual {
+        padding: 3rem 1.6rem;
+      }
+
+      .sitemap-branches {
+        flex-direction: column;
+        align-items: center;
+        gap: 1.6rem;
+      }
+
+      .sitemap-node {
+        width: 100%;
+        max-width: 28rem;
+      }
+
+      .contact-form {
+        padding: 3.5rem 2.4rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR / HEADER -->
+  <header>
+    <div class="container navbar">
+      <!-- Identitas Logo Perusahaan (Placeholder) -->
+      <div class="logo-placeholder">
+        [LOGO RADITIA JAYA]
+      </div>
+
+      <!-- Navigasi Menu Halaman Utama -->
+      <ul class="nav-links" id="menuNavigasi">
+        <li><a href="#hero">Beranda</a></li>
+        <li><a href="#sitemap">Sitemap</a></li>
+        <li><a href="#layanan">Layanan</a></li>
+        <li><a href="#kontak">Hubungi Kami</a></li>
+      </ul>
+
+      <!-- Tombol Call To Action Utama Desktop -->
+      <button class="nav-btn navbar-desktop-btn" id="btnKonsultasiHeader">[Konsultasi Gratis]</button>
+
+      <!-- Tombol Trigger Navigasi Mobile -->
+      <button class="hamburger" id="tombolMenu" aria-label="Buka Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO SECTION (Seksi Pengenalan Utama Klien - Layout Dua Kolom Oktavhealth) -->
+  <section class="hero" id="hero">
+    <div class="container hero-grid">
+      <!-- Informasi Penawaran Utama & CTA -->
+      <div class="hero-content">
+        <span class="wf-label">Seksi Hero Utama</span>
+        <h1 class="hero-title">
+          Membangun Rumah Impian Anda dengan Standar Kualitas Tinggi
+        </h1>
+        <p class="hero-desc">
+          Jasa konstruksi & renovasi rumah profesional untuk hunian modern yang kokoh, estetis, serta memiliki rancangan
+          anggaran yang transparan.
+        </p>
+        <div class="hero-ctas">
+          <button class="nav-btn" id="btnHubungiWA">[Hubungi WhatsApp Klien]</button>
+          <button class="btn-secondary" id="btnLihatPorto">[Lihat Portofolio]</button>
+        </div>
+      </div>
+
+      <!-- Media/Gambar Proyek Utama (mockup-style) -->
+      <div class="hero-image">
+        <div class="hero-image-wrapper">
+          <span class="wf-label">Gambar Banner Hero</span>
+          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80" alt="Sustainable Modern Architecture by Raditia Jaya">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SITEMAP & HIERARKI HALAMAN (Styled as Purple Banner in Oktavhealth) -->
+  <section class="sitemap-section" id="sitemap">
+    <div class="container">
+      <h2 class="section-title" style="text-align: center;">Visualisasi Sitemap & Arsitektur Informasi</h2>
+
+      <div class="sitemap-visual">
+        <!-- Root node / Halaman Utama -->
+        <div class="sitemap-node" style="background-color: var(--primary-color); color: #ffffff;">
+          [1.0] Beranda (Index)
+        </div>
+
+        <!-- Cabang navigasi internal di bawah homepage -->
+        <div class="sitemap-branches">
+          <div class="sitemap-node">[1.1] Detail Layanan</div>
+          <div class="sitemap-node">[1.2] Galeri Portofolio</div>
+          <div class="sitemap-node">[1.3] Tentang Perusahaan</div>
+          <div class="sitemap-node">[1.4] Formulir Kontak</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GRID LAYANAN (Pola Rounded Box Besar Khas Oktavhealth) -->
+  <section class="services-section" id="layanan">
+    <div class="container">
+      <h2 class="section-title">Daftar Layanan Utama</h2>
+
+      <div class="grid-layout">
+        <!-- Layanan 1: Pembangunan Baru -->
+        <div class="card">
+          <div class="card-left">
+            <span>[1]</span>
+          </div>
+          <div class="card-right">
+            <h3 class="card-title">Jasa Konstruksi Baru</h3>
+            <p class="card-desc">
+              Pembangunan rumah tinggal, ruko, atau gedung dari tahap pondasi awal hingga serah terima kunci.
+            </p>
+            <a href="#" id="linkLayanan1">[Selengkapnya &rarr;]</a>
+          </div>
+        </div>
+
+        <!-- Layanan 2: Renovasi Hunian -->
+        <div class="card">
+          <div class="card-left">
+            <span>[2]</span>
+          </div>
+          <div class="card-right">
+            <h3 class="card-title">Jasa Renovasi Rumah</h3>
+            <p class="card-desc">
+              Pekerjaan renovasi minor maupun mayor seperti perluasan bangunan, pengecatan ulang, dan perbaikan struktur.
+            </p>
+            <a href="#" id="linkLayanan2">[Selengkapnya &rarr;]</a>
+          </div>
+        </div>
+
+        <!-- Layanan 3: Desain Interior -->
+        <div class="card">
+          <div class="card-left">
+            <span>[3]</span>
+          </div>
+          <div class="card-right">
+            <h3 class="card-title">Desain Arsitektur & Interior</h3>
+            <p class="card-desc">
+              Pembuatan blueprint denah 2D, visualisasi modeling 3D, serta perancangan interior tata ruang estetis.
+            </p>
+            <a href="#" id="linkLayanan3">[Selengkapnya &rarr;]</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FORMULIR KONTAK & LEADS -->
+  <section class="contact-section" id="kontak">
+    <div class="container">
+      <h2 class="section-title">Formulir Pengajuan Proyek Klien</h2>
+
+      <form class="contact-form" id="formPemesanan" onsubmit="event.preventDefault(); return kirimFormulirKonsultasi();">
+        <span class="wf-label">Seksi Formulir Leads Capture</span>
+
+        <!-- Field 1: Nama Lengkap -->
+        <div class="form-group">
+          <label for="inputNama">Nama Lengkap</label>
+          <input type="text" id="inputNama" class="form-control" placeholder="Masukkan nama lengkap Anda..." required>
+        </div>
+
+        <!-- Field 2: Email / Telepon -->
+        <div class="form-group">
+          <label for="inputKontak">Nomor WhatsApp / HP</label>
+          <input type="tel" id="inputKontak" class="form-control" placeholder="Masukkan nomor telepon aktif..."
+            required>
+        </div>
+
+        <!-- Field 3: Jenis Kategori Layanan -->
+        <div class="form-group">
+          <label for="pilihanLayanan">Pilih Layanan</label>
+          <select id="pilihanLayanan" class="form-control" required>
+            <option value="" disabled selected>Pilih layanan...</option>
+            <option value="konstruksi">Konstruksi Bangunan Baru</option>
+            <option value="renovasi">Renovasi Hunian</option>
+            <option value="desain">Jasa Arsitektur & Layout</option>
+          </select>
+        </div>
+
+        <!-- Field 4: Catatan Proyek Klien -->
+        <div class="form-group">
+          <label for="catatanProyek">Detail Rencana Proyek (Opsional)</label>
+          <textarea id="catatanProyek" class="form-control" rows="4"
+            placeholder="Jelaskan kebutuhan pembangunan/renovasi Anda secara singkat..."></textarea>
+        </div>
+
+        <!-- Tombol submit form (Call to Action) -->
+        <button type="submit" class="nav-btn" style="width: 100%; padding: 1.5rem;" id="btnSubmitForm">[Kirim Pengajuan Konsultasi]</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER WIREFRAME -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Deskripsi Ringkas Footer -->
+        <div class="footer-col" style="flex: 2 1 300px;">
+          <h5>Raditia Jaya Jasa Konstruksi</h5>
+          <p style="font-size: 1.3rem; color: var(--secondary-color); line-height: 1.7;">
+            Perusahaan kontraktor sipil terpercaya yang menyediakan layanan konstruksi bangunan baru dan renovasi rumah
+            dengan estimasi transparan.
+          </p>
+        </div>
+
+        <!-- Link Navigasi Internal -->
+        <div class="footer-col">
+          <h5>Tautan Navigasi</h5>
+          <ul class="footer-links">
+            <li><a href="#hero">[Profil Perusahaan]</a></li>
+            <li><a href="#layanan">[Daftar Layanan]</a></li>
+            <li><a href="#kontak">[Hubungi Konsultan]</a></li>
+          </ul>
+        </div>
+
+        <!-- Informasi Kontak (Support) -->
+        <div class="footer-col">
+          <h5>Kontak Kantor</h5>
+          <p style="font-size: 1.3rem; color: var(--secondary-color); line-height: 1.7;">
+            Jl. Raya Utama No. 79, Jakarta Selatan<br>
+            Email: info@raditiajaya.com<br>
+            Telp / WA: 0812-3456-7890
+          </p>
+        </div>
+      </div>
+
+      <!-- Hak Cipta Hak Milik -->
+      <div class="copyright">
+        &copy; 2026 Raditia Jaya Jasa Konstruksi. Hak Cipta Dilindungi. [Wireframe Mode]
+      </div>
+    </div>
+  </footer>
+
+  <!-- SCRIPT LOGIC (Pemenuhan Aturan Komentar Setiap Baris & Fungsi) -->
+  <script>
+    // Fungsi ini dijalankan ketika dokumen HTML telah ter-render sepenuhnya oleh browser
+    document.addEventListener("DOMContentLoaded", function () {
+
+      // Mengambil referensi elemen DOM tombol menu hamburger
+      const tombolMenu = document.getElementById("tombolMenu");
+      // Mengambil referensi elemen DOM container daftar link navigasi
+      const menuNavigasi = document.getElementById("menuNavigasi");
+
+      // Menambahkan event listener click pada tombol hamburger untuk navigasi responsif
+      tombolMenu.addEventListener("click", function () {
+        // Melakukan toggle kelas 'active' pada daftar menu navigasi untuk memicu sliding mobile
+        menuNavigasi.classList.toggle("active");
+        // Melakukan toggle kelas 'active' pada tombol hamburger untuk animasi rotasi garis
+        tombolMenu.classList.toggle("active");
+      });
+
+      // Menambahkan event click pada tombol konsultasi gratis header untuk autoscroll
+      document.getElementById("btnKonsultasiHeader").addEventListener("click", function () {
+        // Scroll halaman secara halus (smooth scroll) menuju section kontak formulir
+        document.getElementById("kontak").scrollIntoView({ behavior: 'smooth' });
+      });
+
+      // Menambahkan event click pada tombol konsultasi WhatsApp
+      document.getElementById("btnHubungiWA").addEventListener("click", function () {
+        // Mengalihkan browser ke halaman chat WhatsApp resmi milik perusahaan konstruksi Raditia Jaya
+        window.open("https://wa.me/6281234567890?text=Halo%20Raditia%20Jaya%2C%20saya%20tertarik%20dengan%20layanan%20konstruksi%20Anda.", "_blank");
+      });
+
+      // Menambahkan event click pada tombol lihat portofolio di seksi Hero
+      document.getElementById("btnLihatPorto").addEventListener("click", function () {
+        // Scroll halaman menuju seksi sitemap/navigasi visual untuk melihat layout website
+        document.getElementById("sitemap").scrollIntoView({ behavior: 'smooth' });
+      });
+
+    });
+
+    /**
+     * Mengatur pengiriman formulir konsultasi klien dan menampilkan feedback visual sederhana.
+     * Fungsi ini bertindak sebagai simulasi validasi input dan callback responsif dari leads form.
+     * 
+     * @returns {boolean} Mengembalikan false untuk mencegah reload halaman
+     */
+    function kirimFormulirKonsultasi() {
+      // Mengambil data input nama dari input text
+      const nama = document.getElementById("inputNama").value;
+      // Mengambil data nomor kontak telepon/whatsapp dari input tel
+      const kontak = document.getElementById("inputKontak").value;
+      // Mengambil kategori layanan yang dipilih pada form dropdown
+      const layanan = document.getElementById("pilihanLayanan").value;
+      
+      // Menampilkan dialog pemberitahuan sukses simulasi kepada pengguna
+      alert(`Terima kasih Bapak/Ibu ${nama}.\nPengajuan konsultasi Anda mengenai layanan "${layanan}" sudah kami terima. Tim marketing kami akan menghubungi Anda di nomor ${kontak} dalam waktu maksimal 1x24 jam.`);
+      
+      // Mencegah reload halaman standar browser setelah form diserahkan
+      return false;
+    }
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <!-- Meta tag viewport wajib untuk menetapkan lebar sesuai device dan skala awal agar responsif -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>Wireframe - Arsitektur Informasi Raditia Jaya</title>
+  
+  <style>
+    /* ==========================================================================
+       1. DESIGN SYSTEM & RESET (Aturan Responsif & Anti-Zoom Windows)
+       ========================================================================== */
+    
+    /* Basis rem kalkulasi: 1rem = 10px untuk mempermudah perhitungan rasio */
+    html {
+      font-size: 62.5%;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    *, *:before, *:after {
+      box-sizing: inherit;
+    }
+
+    /* Mencegah scroll horizontal tak sengaja di mobile device */
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: clamp(1.4rem, 1.5vw, 1.6rem); /* Fluid typography untuk body text */
+      line-height: 1.6;
+      background-color: #f8fafc;
+      color: #334155;
+      overflow-x: hidden;
+    }
+
+    /* Pembungkus container utama dengan pembatas max-width agar tidak melebar di scale besar */
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* ==========================================================================
+       2. PALET WARNA & STYLING WIREFRAME (Monokrom / Gray Scale)
+       ========================================================================== */
+    :root {
+      --wireframe-bg: #e2e8f0;       /* Abu-abu terang untuk background layout */
+      --wireframe-border: #cbd5e1;   /* Abu-abu medium untuk border outline */
+      --wireframe-dark: #64748b;     /* Abu-abu gelap untuk representasi teks/konten sekunder */
+      --wireframe-text: #334155;     /* Abu-abu pekat untuk teks utama */
+      --wireframe-highlight: #475569;/* Abu-abu penanda elemen interaktif */
+    }
+
+    /* Tag/Label Penanda Elemen Wireframe */
+    .wf-label {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--wireframe-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.5rem;
+      display: inline-block;
+    }
+
+    /* Placeholder Gambar (Dotted Border + Icon/Text Label) */
+    .image-placeholder {
+      background-color: var(--wireframe-bg);
+      border: 2px dashed var(--wireframe-border);
+      border-radius: 0.8rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 200px;
+      color: var(--wireframe-dark);
+      padding: 2rem;
+    }
+
+    /* ==========================================================================
+       3. TATA LETAK NAVIGASI & WIREFRAME MODAL (Navbar)
+       ========================================================================== */
+    header {
+      background-color: #ffffff;
+      border-bottom: 2px solid var(--wireframe-border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 7rem;
+    }
+
+    .logo-placeholder {
+      background-color: var(--wireframe-bg);
+      border: 2px solid var(--wireframe-border);
+      padding: 1rem 1.5rem;
+      border-radius: 0.4rem;
+      font-weight: 700;
+      font-size: 1.4rem;
+    }
+
+    /* Menu navigasi desktop */
+    .nav-links {
+      display: flex;
+      gap: 3rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--wireframe-text);
+      font-weight: 600;
+      font-size: 1.4rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--wireframe-highlight);
+    }
+
+    .nav-btn {
+      background-color: var(--wireframe-highlight);
+      color: #ffffff;
+      border: none;
+      padding: 1rem 2rem;
+      border-radius: 0.6rem;
+      font-weight: 700;
+      font-size: 1.3rem;
+      cursor: pointer;
+      text-transform: uppercase;
+    }
+
+    /* Tombol menu hamburger mobile */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 0.5rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0.5rem;
+    }
+
+    .hamburger span {
+      width: 2.5rem;
+      height: 0.3rem;
+      background-color: var(--wireframe-text);
+      transition: all 0.3s;
+    }
+
+    /* ==========================================================================
+       4. SEKSI HERO (Dua Kolom Responsif)
+       ========================================================================== */
+    .hero {
+      padding: 6rem 0;
+      background-color: #ffffff;
+      border-bottom: 2px solid var(--wireframe-border);
+    }
+
+    .hero-grid {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .hero-content {
+      flex: 1 1 500px;
+    }
+
+    .hero-image {
+      flex: 1 1 450px;
+    }
+
+    .hero-title {
+      font-size: clamp(2.8rem, 4.5vw, 4.2rem); /* Fluid typography */
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--wireframe-text);
+      margin-top: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .hero-desc {
+      font-size: 1.6rem;
+      color: var(--wireframe-dark);
+      margin-bottom: 3rem;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--wireframe-text);
+      border: 2px solid var(--wireframe-border);
+      padding: 1rem 2rem;
+      border-radius: 0.6rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* ==========================================================================
+       5. DIAGRAM SITEMAP (Visualisasi Arsitektur Informasi)
+       ========================================================================== */
+    .section-title {
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 4rem;
+      color: var(--wireframe-text);
+    }
+
+    .sitemap-section {
+      padding: 6rem 0;
+      background-color: #f1f5f9;
+      border-bottom: 2px solid var(--wireframe-border);
+    }
+
+    .sitemap-visual {
+      background-color: #ffffff;
+      border: 2px solid var(--wireframe-border);
+      border-radius: 1.2rem;
+      padding: 4rem 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3rem;
+    }
+
+    .sitemap-node {
+      background-color: var(--wireframe-bg);
+      border: 2px solid var(--wireframe-border);
+      padding: 1.2rem 2.4rem;
+      border-radius: 0.6rem;
+      font-weight: 700;
+      text-align: center;
+      min-width: 15rem;
+    }
+
+    .sitemap-branches {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2rem;
+      position: relative;
+      width: 100%;
+    }
+
+    .sitemap-branches::before {
+      content: "";
+      position: absolute;
+      top: -1.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80%;
+      height: 2px;
+      background-color: var(--wireframe-border);
+      z-index: 1;
+      display: none; /* Disembunyikan di layar kecil */
+    }
+
+    /* ==========================================================================
+       6. GRID LAYANAN & PORTOFOLIO (CSS Grid Responsif)
+       ========================================================================== */
+    .services-section {
+      padding: 6rem 0;
+      border-bottom: 2px solid var(--wireframe-border);
+      background-color: #ffffff;
+    }
+
+    /* Grid responsif otomatis tanpa kaku breakpoint */
+    .grid-layout {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(28rem, 1fr));
+      gap: 3rem;
+    }
+
+    .card {
+      background-color: #ffffff;
+      border: 2px solid var(--wireframe-border);
+      border-radius: 1rem;
+      padding: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .card-title {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin: 0;
+      color: var(--wireframe-text);
+    }
+
+    .card-desc {
+      font-size: 1.4rem;
+      color: var(--wireframe-dark);
+      margin: 0;
+    }
+
+    /* ==========================================================================
+       7. FORMULIR WIREFRAME (Input & Fields)
+       ========================================================================== */
+    .contact-section {
+      padding: 6rem 0;
+      background-color: #f1f5f9;
+      border-bottom: 2px solid var(--wireframe-border);
+    }
+
+    .contact-form {
+      max-width: 600px;
+      margin: 0 auto;
+      background-color: #ffffff;
+      border: 2px solid var(--wireframe-border);
+      border-radius: 1.2rem;
+      padding: 4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .form-group label {
+      font-weight: 600;
+      font-size: 1.3rem;
+      color: var(--wireframe-text);
+    }
+
+    .form-control {
+      padding: 1.2rem;
+      border: 2px solid var(--wireframe-border);
+      border-radius: 0.6rem;
+      font-family: inherit;
+      font-size: 1.4rem;
+      background-color: #fafafa;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--wireframe-dark);
+    }
+
+    /* ==========================================================================
+       8. FOOTER SEKSI
+       ========================================================================== */
+    footer {
+      background-color: #ffffff;
+      border-top: 2px solid var(--wireframe-border);
+      padding: 4rem 0;
+    }
+
+    .footer-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 3rem;
+      border-bottom: 2px solid var(--wireframe-border);
+      padding-bottom: 3rem;
+      margin-bottom: 3rem;
+    }
+
+    .footer-col {
+      flex: 1 1 200px;
+    }
+
+    .footer-col h5 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      text-transform: uppercase;
+      color: var(--wireframe-text);
+    }
+
+    .footer-links {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .footer-links a {
+      text-decoration: none;
+      color: var(--wireframe-dark);
+      font-size: 1.3rem;
+    }
+
+    .copyright {
+      text-align: center;
+      font-size: 1.2rem;
+      color: var(--wireframe-dark);
+    }
+
+    /* ==========================================================================
+       9. BREAKPOINTS RESPONSIVE CUSTOM (Pendukung Mobile & Tablet)
+       ========================================================================== */
+    
+    /* Breakpoint Mobile & Tablet (max-width 768px) */
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none; /* Sembunyikan link navigasi desktop */
+        position: absolute;
+        top: 7rem;
+        left: 0;
+        width: 100%;
+        background-color: #ffffff;
+        border-bottom: 2px solid var(--wireframe-border);
+        flex-direction: column;
+        gap: 0;
+        box-shadow: 0 1rem 1rem rgba(0,0,0,0.05);
+      }
+
+      .nav-links.active {
+        display: flex; /* Aktif jika ditrigger JS toggle hamburger */
+      }
+
+      .nav-links li {
+        width: 100%;
+        border-bottom: 1px solid #f1f5f9;
+      }
+
+      .nav-links a {
+        display: block;
+        padding: 1.5rem 2rem;
+        font-size: 1.5rem;
+      }
+
+      .hamburger {
+        display: flex; /* Tampilkan hamburger di mobile */
+      }
+
+      .navbar-desktop-btn {
+        display: none; /* Sembunyikan tombol header desktop */
+      }
+    }
+
+    /* Breakpoint Desktop Layout Connector (min-width: 769px) */
+    @media (min-width: 769px) {
+      .sitemap-branches::before {
+        display: block; /* Tampilkan garis hubung sitemap hanya pada desktop */
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR / HEADER -->
+  <header>
+    <div class="container navbar">
+      <!-- Identitas Logo Perusahaan (Placeholder) -->
+      <div class="logo-placeholder">
+        [LOGO RADITIA JAYA]
+      </div>
+      
+      <!-- Navigasi Menu Halaman Utama -->
+      <ul class="nav-links" id="menuNavigasi">
+        <li><a href="#hero">Beranda</a></li>
+        <li><a href="#sitemap">Sitemap</a></li>
+        <li><a href="#layanan">Layanan</a></li>
+        <li><a href="#kontak">Hubungi Kami</a></li>
+      </ul>
+
+      <!-- Tombol Call To Action Utama Desktop -->
+      <button class="nav-btn navbar-desktop-btn">[Konsultasi Gratis]</button>
+
+      <!-- Tombol Trigger Navigasi Mobile -->
+      <button class="hamburger" id="tombolMenu" aria-label="Buka Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO SECTION (Seksi Pengenalan Utama Klien) -->
+  <section class="hero" id="hero">
+    <div class="container hero-grid">
+      <!-- Informasi Penawaran Utama & CTA -->
+      <div class="hero-content">
+        <span class="wf-label">Seksi Hero Utama</span>
+        <h1 class="hero-title">
+          Membangun Rumah Impian Anda dengan Standar Kualitas Tinggi
+        </h1>
+        <p class="hero-desc">
+          Jasa konstruksi & renovasi rumah profesional untuk hunian modern yang kokoh, estetis, serta memiliki rancangan anggaran yang transparan.
+        </p>
+        <div class="hero-ctas">
+          <button class="nav-btn">[Hubungi WhatsApp Klien]</button>
+          <button class="btn-secondary">[Lihat Portofolio]</button>
+        </div>
+      </div>
+      
+      <!-- Placeholder Media/Gambar Proyek Utama -->
+      <div class="hero-image">
+        <div class="image-placeholder" style="min-height: 350px;">
+          <span class="wf-label">Gambar Banner Hero</span>
+          <span>[Placeholder Gambar Proyek Utama - 800x600 px]</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SITEMAP & HIERARKI HALAMAN (Information Architecture) -->
+  <section class="sitemap-section" id="sitemap">
+    <div class="container">
+      <h2 class="section-title">Visualisasi Sitemap & Arsitektur Informasi</h2>
+      
+      <div class="sitemap-visual">
+        <!-- Root node / Halaman Utama -->
+        <div class="sitemap-node" style="background-color: var(--wireframe-highlight); color: #ffffff;">
+          [1.0] Beranda (Index)
+        </div>
+        
+        <!-- Cabang navigasi internal di bawah homepage -->
+        <div class="sitemap-branches">
+          <div class="sitemap-node">[1.1] Detail Layanan</div>
+          <div class="sitemap-node">[1.2] Galeri Portofolio</div>
+          <div class="sitemap-node">[1.3] Tentang Perusahaan</div>
+          <div class="sitemap-node">[1.4] Formulir Kontak</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GRID LAYANAN (Berdasarkan Kebutuhan Struktur) -->
+  <section class="services-section" id="layanan">
+    <div class="container">
+      <h2 class="section-title">Daftar Layanan Utama</h2>
+      
+      <div class="grid-layout">
+        <!-- Layanan 1: Pembangunan Baru -->
+        <div class="card">
+          <div class="image-placeholder" style="min-height: 150px;">
+            <span>[Ikon Layanan 1]</span>
+          </div>
+          <h3 class="card-title">Jasa Konstruksi Baru</h3>
+          <p class="card-desc">
+            Pembangunan rumah tinggal, ruko, atau gedung dari tahap pondasi awal hingga serah terima kunci.
+          </p>
+          <a href="#" style="font-weight: bold; color: var(--wireframe-highlight); text-decoration: none;">[Selengkapnya &rarr;]</a>
+        </div>
+
+        <!-- Layanan 2: Renovasi Hunian -->
+        <div class="card">
+          <div class="image-placeholder" style="min-height: 150px;">
+            <span>[Ikon Layanan 2]</span>
+          </div>
+          <h3 class="card-title">Jasa Renovasi Rumah</h3>
+          <p class="card-desc">
+            Pekerjaan renovasi minor maupun mayor seperti perluasan bangunan, pengecatan ulang, dan perbaikan struktur.
+          </p>
+          <a href="#" style="font-weight: bold; color: var(--wireframe-highlight); text-decoration: none;">[Selengkapnya &rarr;]</a>
+        </div>
+
+        <!-- Layanan 3: Desain Interior -->
+        <div class="card">
+          <div class="image-placeholder" style="min-height: 150px;">
+            <span>[Ikon Layanan 3]</span>
+          </div>
+          <h3 class="card-title">Desain Arsitektur & Interior</h3>
+          <p class="card-desc">
+            Pembuatan blueprint denah 2D, visualisasi modeling 3D, serta perancangan interior tata ruang estetis.
+          </p>
+          <a href="#" style="font-weight: bold; color: var(--wireframe-highlight); text-decoration: none;">[Selengkapnya &rarr;]</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FORMULIR KONTAK & LEADS (Mendukung Tujuan Bisnis / CTA Capture) -->
+  <section class="contact-section" id="kontak">
+    <div class="container">
+      <h2 class="section-title">Formulir Pengajuan Proyek Klien</h2>
+      
+      <form class="contact-form" onsubmit="event.preventDefault();">
+        <span class="wf-label">Seksi Formulir Leads Capture</span>
+        
+        <!-- Field 1: Nama Lengkap -->
+        <div class="form-group">
+          <label for="inputNama">Nama Lengkap</label>
+          <input type="text" id="inputNama" class="form-control" placeholder="Masukkan nama lengkap Anda..." required>
+        </div>
+
+        <!-- Field 2: Email / Telepon -->
+        <div class="form-group">
+          <label for="inputKontak">Nomor WhatsApp / HP</label>
+          <input type="tel" id="inputKontak" class="form-control" placeholder="Masukkan nomor telepon aktif..." required>
+        </div>
+
+        <!-- Field 3: Jenis Kategori Layanan -->
+        <div class="form-group">
+          <label for="pilihanLayanan">Pilih Layanan</label>
+          <select id="pilihanLayanan" class="form-control">
+            <option value="konstruksi">Konstruksi Bangunan Baru</option>
+            <option value="renovasi">Renovasi Hunian</option>
+            <option value="desain">Jasa Arsitektur & Layout</option>
+          </select>
+        </div>
+
+        <!-- Field 4: Catatan Proyek Klien -->
+        <div class="form-group">
+          <label for="catatanProyek">Detail Rencana Proyek (Opsional)</label>
+          <textarea id="catatanProyek" class="form-control" rows="4" placeholder="Jelaskan kebutuhan pembangunan/renovasi Anda secara singkat..."></textarea>
+        </div>
+
+        <!-- Tombol submit form (Call to Action) -->
+        <button type="submit" class="nav-btn" style="width: 100%; padding: 1.5rem;">[Kirim Pengajuan Konsultasi]</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER WIREFRAME -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Deskripsi Ringkas Footer -->
+        <div class="footer-col" style="flex: 2 1 300px;">
+          <h5>Raditia Jaya Jasa Konstruksi</h5>
+          <p style="font-size: 1.3rem; color: var(--wireframe-dark);">
+            Perusahaan kontraktor sipil terpercaya yang menyediakan layanan konstruksi bangunan baru dan renovasi rumah dengan estimasi transparan.
+          </p>
+        </div>
+
+        <!-- Link Navigasi Internal -->
+        <div class="footer-col">
+          <h5>Tautan Navigasi</h5>
+          <ul class="footer-links">
+            <li><a href="#hero">[Profil Perusahaan]</a></li>
+            <li><a href="#layanan">[Daftar Layanan]</a></li>
+            <li><a href="#kontak">[Hubungi Konsultan]</a></li>
+          </ul>
+        </div>
+
+        <!-- Informasi Kontak (Support) -->
+        <div class="footer-col">
+          <h5>Kontak Kantor</h5>
+          <p style="font-size: 1.3rem; color: var(--wireframe-dark);">
+            Jl. Raya Utama No. 79, Jakarta Selatan<br>
+            Email: info@raditiajaya.com<br>
+            Telp / WA: 0812-3456-7890
+          </p>
+        </div>
+      </div>
+      
+      <!-- Hak Cipta Hak Milik -->
+      <div class="copyright">
+        &copy; 2026 Raditia Jaya Jasa Konstruksi. Hak Cipta Dilindungi. [Wireframe Mode]
+      </div>
+    </div>
+  </footer>
+
+  <!-- SCRIPT LOGIC (Pemenuhan Aturan Komentar Setiap Baris & Fungsi) -->
+  <script>
+    // Fungsi ini dijalankan ketika dokumen HTML telah ter-render sepenuhnya oleh browser
+    document.addEventListener("DOMContentLoaded", function () {
+      
+      // Mengambil referensi elemen DOM tombol menu hamburger
+      const tombolMenu = document.getElementById("tombolMenu");
+      // Mengambil referensi elemen DOM container daftar link navigasi
+      const menuNavigasi = document.getElementById("menuNavigasi");
+
+      // Menambahkan event listener click pada tombol hamburger untuk navigasi responsif
+      tombolMenu.addEventListener("click", function () {
+        // Melakukan toggle kelas 'active' pada daftar menu navigasi untuk memicu sliding mobile
+        menuNavigasi.classList.toggle("active");
+        // Melakukan toggle kelas 'active' pada tombol hamburger untuk animasi rotasi garis
+        tombolMenu.classList.toggle("active");
+      });
+      
+    });
+  </script>
+</body>
+</html>

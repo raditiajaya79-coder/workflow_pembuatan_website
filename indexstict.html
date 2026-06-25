@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EcoPulse Solutions | Powering a Sustainable Future</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary-fixed": "#002113",
+                    "on-error-container": "#93000a",
+                    "surface-variant": "#d8e3fb",
+                    "on-secondary-container": "#00714d",
+                    "primary-fixed-dim": "#95d3ba",
+                    "surface-tint": "#2b6954",
+                    "on-tertiary-container": "#f69f0d",
+                    "inverse-surface": "#263143",
+                    "on-primary-fixed": "#002117",
+                    "on-tertiary-fixed-variant": "#653e00",
+                    "tertiary": "#442800",
+                    "error-container": "#ffdad6",
+                    "on-primary-fixed-variant": "#0b513d",
+                    "primary": "#003527",
+                    "secondary-container": "#6cf8bb",
+                    "surface-container-low": "#f0f3ff",
+                    "on-primary": "#ffffff",
+                    "surface": "#f9f9ff",
+                    "on-secondary-fixed-variant": "#005236",
+                    "secondary": "#006c49",
+                    "on-secondary": "#ffffff",
+                    "outline": "#707974",
+                    "primary-container": "#064e3b",
+                    "inverse-primary": "#95d3ba",
+                    "tertiary-container": "#623c00",
+                    "on-tertiary-fixed": "#2a1700",
+                    "outline-variant": "#bfc9c3",
+                    "inverse-on-surface": "#ecf1ff",
+                    "surface-dim": "#cfdaf2",
+                    "on-error": "#ffffff",
+                    "surface-container-high": "#dee8ff",
+                    "on-tertiary": "#ffffff",
+                    "on-primary-container": "#80bea6",
+                    "surface-container-highest": "#d8e3fb",
+                    "tertiary-fixed": "#ffddb8",
+                    "on-background": "#111c2d",
+                    "background": "#f9f9ff",
+                    "on-surface-variant": "#404944",
+                    "secondary-fixed": "#6ffbbe",
+                    "tertiary-fixed-dim": "#ffb95f",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-bright": "#f9f9ff",
+                    "surface-container": "#e7eeff",
+                    "on-surface": "#111c2d",
+                    "primary-fixed": "#b0f0d6",
+                    "secondary-fixed-dim": "#4edea3",
+                    "error": "#ba1a1a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "section-gap": "120px",
+                    "container-max": "1280px",
+                    "margin-mobile": "20px",
+                    "margin-desktop": "64px",
+                    "gutter": "24px",
+                    "base": "8px"
+            },
+            "fontFamily": {
+                    "caption": ["Inter"],
+                    "body-md": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "headline-lg-mobile": ["Plus Jakarta Sans"],
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "body-lg": ["Inter"],
+                    "headline-xl": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "caption": ["12px", {"lineHeight": "1.4", "letterSpacing": "0em", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "letterSpacing": "0em", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "1.3", "letterSpacing": "0em", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "0em", "fontWeight": "400"}],
+                    "headline-xl": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-nav {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .hero-gradient {
+            background: radial-gradient(circle at 70% 30%, rgba(149, 211, 186, 0.15) 0%, transparent 50%);
+        }
+        .hover-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.04);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface selection:bg-secondary-container/30">
+<!-- TopNavBar (Shared Component) -->
+<nav class="fixed top-0 w-full z-50 bg-surface/70 backdrop-blur-md border-b border-outline-variant/30 shadow-sm transition-all duration-300 ease-in-out">
+<div class="flex justify-between items-center px-6 md:px-margin-desktop py-4 max-w-container-max mx-auto">
+<div class="font-headline-md text-headline-md font-bold text-primary">EcoPulse Solutions</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-secondary font-bold border-b-2 border-secondary pb-1 font-label-md text-label-md" href="#">About</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors font-label-md text-label-md" href="#">Services</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors font-label-md text-label-md" href="#">Portfolio</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors font-label-md text-label-md" href="#">Sustainability</a>
+</div>
+<button class="bg-secondary text-on-secondary px-8 py-3 rounded-[12px] font-label-md text-label-md hover:brightness-110 transition-all shadow-sm">Contact Us</button>
+</div>
+</nav>
+<main class="overflow-x-hidden">
+<!-- Hero Section -->
+<section class="relative pt-40 pb-section-gap px-6 md:px-margin-desktop hero-gradient">
+<div class="max-w-container-max mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+<div class="space-y-8">
+<div class="inline-flex items-center gap-2 px-3 py-1 bg-secondary-container/20 text-secondary rounded-full border border-secondary-container/30">
+<span class="material-symbols-outlined text-[18px]">bolt</span>
+<span class="font-label-md text-caption uppercase tracking-wider">Leading Green Innovation</span>
+</div>
+<h1 class="font-headline-xl text-headline-xl text-primary leading-tight">
+                        Powering a Sustainable Future through Smart Energy
+                    </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl">
+                        Expert renewable energy consultancy for corporations and governments. We bridge the gap between technology and sustainability with data-driven infrastructure solutions.
+                    </p>
+<div class="flex flex-wrap gap-4">
+<button class="bg-secondary text-on-secondary px-8 py-4 rounded-[12px] font-label-md text-label-md flex items-center gap-2 hover:shadow-lg transition-all">
+                            Get a Free Audit
+                            <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+<button class="border-[1.5px] border-secondary text-secondary px-8 py-4 rounded-[12px] font-label-md text-label-md hover:bg-secondary/5 transition-all">
+                            Watch Our Story
+                        </button>
+</div>
+</div>
+<div class="relative">
+<div class="aspect-square rounded-[24px] overflow-hidden shadow-2xl relative z-10">
+<img class="w-full h-full object-cover" data-alt="A professional high-angle shot of a sleek modern corporate building integrated with solar glass panels and rooftop wind turbines. The aesthetic is clean and bright, reflecting a light-mode UI style with crisp whites and deep emerald green accents. Soft morning sunlight highlights the architectural precision and the lush green sustainable landscaping around the base. The mood is optimistic and technologically advanced." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJru112lFL6wVzUZ2jLssELX4sw2aiYkZBmskxrnpJ-6nzHctg5Oe2Pmjfm48K49-nJHPIyiWUVoa9EtfXsT8SKSU0oMKHAouez-nSG-hLdjDbwOfRGb4m0WayzxRZj-oHGSGzUb0iX30ZBt1grvijsksGh1btJoOW8_Ssr3I8DVQgorelb5tkIslLofWzSrByDmVbJDV2_JQdFJARAbOkhHfySBc5bRj-3sPydxMn2T-yfF_Em3xYSIfkSgmyzncnRF5dIM7SVpc"/>
+</div>
+<!-- Decorative element -->
+<div class="absolute -bottom-10 -left-10 w-48 h-48 bg-primary-fixed-dim/20 rounded-full blur-3xl -z-10"></div>
+</div>
+</div>
+</section>
+<!-- About Section -->
+<section class="py-section-gap px-6 md:px-margin-desktop bg-surface-container-lowest">
+<div class="max-w-container-max mx-auto">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-24 items-center">
+<div class="grid grid-cols-2 gap-6 order-2 lg:order-1">
+<div class="space-y-6 pt-12">
+<div class="aspect-[4/5] rounded-[16px] overflow-hidden border border-outline-variant/30">
+<img class="w-full h-full object-cover" data-alt="A close-up macro photograph of a professional technician in clean, corporate green gear inspecting a high-efficiency solar panel. The lighting is bright and airy, emphasizing professional expertise and precision engineering. The color palette features whites, soft greys, and deep green branding elements, perfectly aligning with a premium corporate environmental aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCxo9cwqIehfJV9-BGsCETdcAUW_-3ET2wBp4QQ2mk1eEuVRnRpQ2QDBpzkQ7vL71b0jwhBCPF4omQ0_PybomVSD6p31PhK-zzpX1fcDsjyBKHWNvdbSE88iA3Os_Ekh36tk6bnfK2P2coSG_z4MkRBxStPgIZih24_IWTNwfjxdV1fUcwX1APhFbY9IcaSww6ZKhX7Syo8F_GZshi-zkZZXdfh30mybciiej9_5SyzvuqNhywbkWgT7Ni0SyVXxJgz-36mpdWNq7w"/>
+</div>
+<div class="bg-secondary p-8 rounded-[16px] text-on-secondary">
+<div class="text-[48px] font-bold font-headline-md mb-2">15+</div>
+<div class="font-label-md text-label-md opacity-90 uppercase">Years of Excellence in Green Technology</div>
+</div>
+</div>
+<div class="space-y-6">
+<div class="aspect-[4/5] rounded-[16px] overflow-hidden border border-outline-variant/30">
+<img class="w-full h-full object-cover" data-alt="A diverse team of professional engineers and environmental consultants standing around a digital holographic table displaying wind farm layouts. The office is ultra-modern with glass walls and minimalist white furniture. The lighting is high-key and professional, capturing a collaborative and visionary mood focused on the future of renewable energy." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCc4IC8-mO2VJaTEaAhTJJCHCGsBPFdniyMhDzS6OPGGOepP1skkT16334zhiEsFyixXnEdM_uX0s8yt7PzEl-IujsPzWNPG-hGaUVDk2EhJ0sYF-8R0B7MgQq0TsG4_Q2-kJ0vL6y9NZ7quRvwMlkaCJAgMpn_LoXyIbBoDdaHHuvAvwnvsHuiM6AiiAediXIB1PHEWdrsJr8g5SzFWxXGogJdmbBc1yD-rA4WYXkTBbORKWDDD5cP5LJShZlpB0QReIUscLFVEIQ"/>
+</div>
+</div>
+</div>
+<div class="space-y-8 order-1 lg:order-2">
+<h2 class="font-headline-lg text-headline-lg text-primary">Over 15 Years of Excellence in Green Technology</h2>
+<div class="space-y-6 font-body-md text-body-md text-on-surface-variant">
+<p>Founded on the principle that economic growth and environmental stewardship must coexist, EcoPulse Solutions has spent over a decade leading the transition to renewable energy.</p>
+<p>Our heritage is built on technical precision and a deep understanding of global energy markets. We employ a professional team of PhD engineers, policy experts, and data scientists committed to one vision: a carbon-neutral global economy.</p>
+</div>
+<ul class="space-y-4">
+<li class="flex items-center gap-3">
+<div class="w-6 h-6 bg-secondary-container/30 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary text-[16px]">check</span>
+</div>
+<span class="font-label-md text-label-md text-primary">Certified Environmental Consultants</span>
+</li>
+<li class="flex items-center gap-3">
+<div class="w-6 h-6 bg-secondary-container/30 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary text-[16px]">check</span>
+</div>
+<span class="font-label-md text-label-md text-primary">Proprietary AI Optimization Tools</span>
+</li>
+<li class="flex items-center gap-3">
+<div class="w-6 h-6 bg-secondary-container/30 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary text-[16px]">check</span>
+</div>
+<span class="font-label-md text-label-md text-primary">Global Strategic Partnerships</span>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<!-- Services Section -->
+<section class="py-section-gap px-6 md:px-margin-desktop">
+<div class="max-w-container-max mx-auto text-center mb-16">
+<h2 class="font-headline-lg text-headline-lg text-primary mb-4">Specialized Energy Solutions</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl mx-auto">Scaling sustainability through precision engineering and strategic regulatory frameworks.</p>
+</div>
+<div class="max-w-container-max mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Card 1 -->
+<div class="bg-surface border border-outline-variant/30 p-10 rounded-[16px] hover-card transition-all duration-300">
+<div class="w-14 h-14 bg-secondary-container/10 flex items-center justify-center rounded-[12px] mb-8">
+<span class="material-symbols-outlined text-secondary text-[32px]">solar_power</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary mb-4">Solar Infrastructure</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8">Custom photovoltaic systems designed for large-scale industrial deployments with maximum ROI and energy yield.</p>
+<a class="inline-flex items-center gap-2 text-secondary font-label-md text-label-md hover:underline decoration-2 underline-offset-4" href="#">
+                        Learn more <span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</a>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface border border-outline-variant/30 p-10 rounded-[16px] hover-card transition-all duration-300">
+<div class="w-14 h-14 bg-secondary-container/10 flex items-center justify-center rounded-[12px] mb-8">
+<span class="material-symbols-outlined text-secondary text-[32px]">air</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary mb-4">Wind Energy Strategy</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8">Comprehensive wind farm site selection, wind resource assessment, and grid integration logistics for offshore and onshore projects.</p>
+<a class="inline-flex items-center gap-2 text-secondary font-label-md text-label-md hover:underline decoration-2 underline-offset-4" href="#">
+                        Learn more <span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</a>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface border border-outline-variant/30 p-10 rounded-[16px] hover-card transition-all duration-300">
+<div class="w-14 h-14 bg-secondary-container/10 flex items-center justify-center rounded-[12px] mb-8">
+<span class="material-symbols-outlined text-secondary text-[32px]">assessment</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary mb-4">ESG Reporting &amp; Compliance</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8">Rigorous sustainability auditing and reporting services to ensure alignment with international ESG standards and regulations.</p>
+<a class="inline-flex items-center gap-2 text-secondary font-label-md text-label-md hover:underline decoration-2 underline-offset-4" href="#">
+                        Learn more <span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</a>
+</div>
+</div>
+</section>
+<!-- Why Us Section -->
+<section class="py-section-gap px-6 md:px-margin-desktop bg-surface-container-low">
+<div class="max-w-container-max mx-auto">
+<div class="flex flex-col lg:flex-row gap-16 items-center">
+<div class="lg:w-1/3 text-left">
+<h2 class="font-headline-lg text-headline-lg text-primary mb-6">Why Choose EcoPulse Solutions?</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">We don't just recommend green energy; we deliver turn-key technological dominance in the new energy economy.</p>
+</div>
+<div class="lg:w-2/3 grid grid-cols-1 sm:grid-cols-2 gap-6">
+<div class="p-8 bg-surface rounded-[16px] border border-outline-variant/20 flex gap-6 items-start">
+<span class="material-symbols-outlined text-secondary">verified</span>
+<div>
+<h4 class="font-label-md text-label-md text-primary mb-2">Proven Track Record</h4>
+<p class="font-caption text-caption text-on-surface-variant">Successfully completed 450+ enterprise-scale renewable transitions.</p>
+</div>
+</div>
+<div class="p-8 bg-surface rounded-[16px] border border-outline-variant/20 flex gap-6 items-start">
+<span class="material-symbols-outlined text-secondary">animation</span>
+<div>
+<h4 class="font-label-md text-label-md text-primary mb-2">Innovative Tech</h4>
+<p class="font-caption text-caption text-on-surface-variant">Exclusive access to next-gen battery storage and microgrid control software.</p>
+</div>
+</div>
+<div class="p-8 bg-surface rounded-[16px] border border-outline-variant/20 flex gap-6 items-start">
+<span class="material-symbols-outlined text-secondary">public</span>
+<div>
+<h4 class="font-label-md text-label-md text-primary mb-2">Global Expert Network</h4>
+<p class="font-caption text-caption text-on-surface-variant">A curated list of 2,000+ local contractors and international specialists.</p>
+</div>
+</div>
+<div class="p-8 bg-surface rounded-[16px] border border-outline-variant/20 flex gap-6 items-start">
+<span class="material-symbols-outlined text-secondary">monitoring</span>
+<div>
+<h4 class="font-label-md text-label-md text-primary mb-2">24/7 Monitoring</h4>
+<p class="font-caption text-caption text-on-surface-variant">Continuous real-time optimization of your energy assets via our NOC.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Testimonial Section -->
+<section class="py-section-gap px-6 md:px-margin-desktop overflow-hidden">
+<div class="max-w-container-max mx-auto">
+<div class="text-center mb-16">
+<h2 class="font-headline-lg text-headline-lg text-primary">Trusted by Industry Leaders</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Testimonial 1 -->
+<div class="p-10 bg-surface border border-outline-variant/30 rounded-[16px] flex flex-col justify-between">
+<div>
+<div class="flex gap-1 text-on-tertiary-container mb-6">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-md text-body-md italic text-on-surface-variant mb-10">"EcoPulse transformed our manufacturing facility into a net-zero powerhouse. Their technical audit was the most thorough we've ever seen."</p>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-surface-container-high overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a female executive in her 40s, looking confident and approachable. She is dressed in corporate attire. The background is a blurred high-end office environment with soft natural lighting. The style is clean, modern, and trustworthy, matching the corporate green technology brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBwTRLYIZ-Q3pjUWVVDdhpGZRm2sLQXI5_IIL4DXGYsXrlZs_o1j8OyAzRy4a29nvkuPT0sEJpqqh3EwPZC6qlMJJGnauagqKFIW1ezYPTARfw41XQkRwsytIzlzaNDLjJQBVg2CZRAOFdQxQvccL_kQtuhmNMEvMKJNtpBLhIHV_ug_Q5AbikHJEcp3cfqSImru1oeHokCyDWQKP8l5vZmni7RwCf92x7mlBVkdpcD39yuZkXlBsBydg6zOm1k9vCHCh6QRSZx908"/>
+</div>
+<div>
+<p class="font-label-md text-label-md text-primary">Sarah Jenkins</p>
+<p class="font-caption text-caption text-on-surface-variant">COO, Global Logistics Corp</p>
+</div>
+</div>
+</div>
+<!-- Testimonial 2 -->
+<div class="p-10 bg-surface border border-outline-variant/30 rounded-[16px] flex flex-col justify-between">
+<div>
+<div class="flex gap-1 text-on-tertiary-container mb-6">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-md text-body-md italic text-on-surface-variant mb-10">"The ESG compliance framework they built for us reduced our reporting overhead by 40% while improving our investor rating significantly."</p>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-surface-container-high overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A sharp, professional headshot of a male executive in his 50s, wearing a tailored navy suit. He has a neutral, professional expression. The photo is taken in a well-lit studio with a soft grey background. The visual quality is crisp and high-definition, embodying corporate excellence and reliability." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAfSIhbKF3LownLLFJ3UJ9nwf18RjSOkz-CI0RoQ24yMBJJlDlNYt8PwZNdWjKx9hmSbgrtqN0YSumHtoryaIiihBcQkzbEMk7EdySRCjtvnsnuFpPozAQXgWqcEx_pebRkHYG2dmlfZw83ebtvXAqd1rtJQJv72lnJE4rL2VLfy0mqHolx-wzbo8l8uRGRlvqnSF9pWXOxfluR9DeOUuf5vdkxTxWOc-PrY57IcmAfxQSKFpu_6vy5JYeWy90p69h2uMMfzecLPaI"/>
+</div>
+<div>
+<p class="font-label-md text-label-md text-primary">Marcus Thornton</p>
+<p class="font-caption text-caption text-on-surface-variant">Director of Sustainability, Aris Group</p>
+</div>
+</div>
+</div>
+<!-- Testimonial 3 -->
+<div class="p-10 bg-surface border border-outline-variant/30 rounded-[16px] flex flex-col justify-between">
+<div>
+<div class="flex gap-1 text-on-tertiary-container mb-6">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-md text-body-md italic text-on-surface-variant mb-10">"Their wind strategy for our European hub was flawless. From site assessment to grid connection, the expertise was top-tier."</p>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-surface-container-high overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A professional studio portrait of a woman in her 30s with a sharp, modern professional look. Bright, even lighting. Minimalist background. High-trust aesthetic suitable for a modern green energy consultancy website." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCxjTKGJoZ2BZMAVtCAl-RkT7dIRwrLu2s5fgiqVKoST_l55aFvQ3ogPxdhWvPczhAd6usmV0jU90ttj0dt0FEduw3oRDgk8bQL8wBt4-Yh6F9T6hupuac7esc_pAoZWt3mYZq3J0-3hiW6aFUhfYs-ndl4HxjeX_Hzn5yqwP6_-fTTrXtLMIbRne6zD18ZMQqi4WXBGNprL7r4U-52xiDsFKdM74cE-ES8E1UqV8Awn6nTfRXSoC0mww3YwQZQKWXsCYkYz08o8b4"/>
+</div>
+<div>
+<p class="font-label-md text-label-md text-primary">Elena Rodriguez</p>
+<p class="font-caption text-caption text-on-surface-variant">VP of Operations, EnerTech</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- FAQ Section -->
+<section class="py-section-gap px-6 md:px-margin-desktop bg-surface-container-lowest">
+<div class="max-w-[800px] mx-auto">
+<div class="text-center mb-16">
+<h2 class="font-headline-lg text-headline-lg text-primary">Frequently Asked Questions</h2>
+</div>
+<div class="space-y-4">
+<details class="group border border-outline-variant/30 rounded-[12px] bg-surface p-6 cursor-pointer open:ring-1 open:ring-secondary">
+<summary class="flex justify-between items-center font-label-md text-label-md text-primary list-none">
+                            What is the typical ROI for corporate solar implementation?
+                            <span class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<div class="pt-6 font-body-md text-body-md text-on-surface-variant">
+                            Most enterprise-level solar installations see a full return on investment within 4 to 7 years, depending on local subsidies and energy pricing. We provide a detailed 10-year financial forecast as part of our audit.
+                        </div>
+</details>
+<details class="group border border-outline-variant/30 rounded-[12px] bg-surface p-6 cursor-pointer open:ring-1 open:ring-secondary">
+<summary class="flex justify-between items-center font-label-md text-label-md text-primary list-none">
+                            How long does a transition strategy take to develop?
+                            <span class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<div class="pt-6 font-body-md text-body-md text-on-surface-variant">
+                            A comprehensive strategy typically takes 8 to 12 weeks from initial audit to final proposal. This includes site surveys, regulatory review, and technical feasibility studies.
+                        </div>
+</details>
+<details class="group border border-outline-variant/30 rounded-[12px] bg-surface p-6 cursor-pointer open:ring-1 open:ring-secondary">
+<summary class="flex justify-between items-center font-label-md text-label-md text-primary list-none">
+                            Does EcoPulse assist with government grant applications?
+                            <span class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<div class="pt-6 font-body-md text-body-md text-on-surface-variant">
+                            Yes, our ESG and compliance team specializes in identifying and securing local and international green energy grants and tax incentives to significantly lower your capital expenditure.
+                        </div>
+</details>
+<details class="group border border-outline-variant/30 rounded-[12px] bg-surface p-6 cursor-pointer open:ring-1 open:ring-secondary">
+<summary class="flex justify-between items-center font-label-md text-label-md text-primary list-none">
+                            Can you manage multi-national energy portfolios?
+                            <span class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<div class="pt-6 font-body-md text-body-md text-on-surface-variant">
+                            Absolutely. We have experience managing complex energy transitions across 15+ countries, navigating diverse regulatory environments and grid standards.
+                        </div>
+</details>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="py-section-gap px-6 md:px-margin-desktop">
+<div class="max-w-container-max mx-auto">
+<div class="relative bg-primary p-12 md:p-24 rounded-[32px] overflow-hidden text-center">
+<!-- Background texture/pattern -->
+<div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#95d3ba 1px, transparent 1px); background-size: 24px 24px;"></div>
+<div class="relative z-10 space-y-8 max-w-2xl mx-auto">
+<h2 class="font-headline-xl text-headline-xl text-on-primary">Ready to Transform Your Energy Strategy?</h2>
+<p class="font-body-lg text-body-lg text-on-primary/80">Join the world's most innovative companies in securing a sustainable, cost-effective energy future today.</p>
+<div class="pt-8">
+<button class="bg-secondary text-on-secondary px-12 py-5 rounded-[12px] font-label-md text-label-md hover:scale-105 transition-transform shadow-xl">
+                                Contact Our Experts
+                            </button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer (Shared Component) -->
+<footer class="w-full py-section-gap bg-surface-container-lowest border-t border-outline-variant">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-6 md:px-margin-desktop max-w-container-max mx-auto">
+<div class="space-y-6">
+<div class="font-headline-md text-headline-md font-bold text-primary">EcoPulse Solutions</div>
+<p class="font-body-md text-body-md text-on-surface-variant pr-4">Powering a sustainable future through smart energy technology and expert consultancy.</p>
+</div>
+<div>
+<h4 class="text-secondary font-semibold font-label-md text-label-md mb-6">Quick Links</h4>
+<ul class="space-y-4">
+<li><a class="text-on-surface-variant hover:text-secondary font-body-md text-body-md hover:translate-x-1 transition-transform inline-block" href="#">Home</a></li>
+<li><a class="text-on-surface-variant hover:text-secondary font-body-md text-body-md hover:translate-x-1 transition-transform inline-block" href="#">About Us</a></li>
+<li><a class="text-on-surface-variant hover:text-secondary font-body-md text-body-md hover:translate-x-1 transition-transform inline-block" href="#">Portfolio</a></li>
+<li><a class="text-on-surface-variant hover:text-secondary font-body-md text-body-md hover:translate-x-1 transition-transform inline-block" href="#">News &amp; Insights</a></li>
+</ul>
+</div>
+<div>
+<h4 class="text-secondary font-semibold font-label-md text-label-md mb-6">Services</h4>
+<ul class="space-y-4">
+<li><a class="text-on-surface-variant hover:text-secondary font-body-md text-body-md hover:translate-x-1 transition-transform inline-block" href="#">Solar Engineering</a></li>
+<li><a class="text-on-surface-variant hover:text-secondary font-body-md text-body-md hover:translate-x-1 transition-transform inline-block" href="#">Wind Consultancy</a></li>
+<li><a class="text-on-surface-variant hover:text-secondary font-body-md text-body-md hover:translate-x-1 transition-transform inline-block" href="#">ESG Auditing</a></li>
+<li><a class="text-on-surface-variant hover:text-secondary font-body-md text-body-md hover:translate-x-1 transition-transform inline-block" href="#">Microgrid Systems</a></li>
+</ul>
+</div>
+<div>
+<h4 class="text-secondary font-semibold font-label-md text-label-md mb-6">Contact Info</h4>
+<ul class="space-y-4 font-body-md text-body-md text-on-surface-variant">
+<li class="flex gap-3">
+<span class="material-symbols-outlined text-[20px]">location_on</span>
+                        101 Innovation Way, Zurich, Switzerland
+                    </li>
+<li class="flex gap-3">
+<span class="material-symbols-outlined text-[20px]">mail</span>
+                        contact@ecopulse.solutions
+                    </li>
+<li class="flex gap-3">
+<span class="material-symbols-outlined text-[20px]">call</span>
+                        +41 44 123 45 67
+                    </li>
+</ul>
+</div>
+</div>
+<div class="mt-16 pt-8 border-t border-outline-variant/30 px-6 md:px-margin-desktop max-w-container-max mx-auto text-center font-caption text-caption text-on-surface-variant/60">
+            © 2024 EcoPulse Solutions. Powering a Sustainable Future.
+        </div>
+</footer>
+<script>
+        // Simple scroll behavior for TopNavBar
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 20) {
+                nav.classList.add('py-2', 'shadow-md');
+                nav.classList.remove('py-4', 'shadow-sm');
+            } else {
+                nav.classList.add('py-4', 'shadow-sm');
+                nav.classList.remove('py-2', 'shadow-md');
+            }
+        });
+
+        // Add reveal animations on scroll
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    entry.target.classList.remove('opacity-0', 'translate-y-10');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section > div').forEach(el => {
+            el.classList.add('transition-all', 'duration-700', 'opacity-0', 'translate-y-10');
+            observer.observe(el);
+        });
+    </script>
+</body></html>

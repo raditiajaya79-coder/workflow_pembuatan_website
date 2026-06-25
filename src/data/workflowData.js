@@ -42,8 +42,14 @@ Tentukan tujuan website, target pengguna, halaman yang diperlukan, fitur utama, 
 Jika ada informasi yang kurang lengkap, buat daftar pertanyaan yang perlu dikonfirmasi kepada client.
 Susun hasilnya secara terstruktur agar bisa digunakan sebagai acuan pengembangan website.`,
               hasil: {
-                before: { text: "Dokumen client (company profile, proposal bisnis, katalog produk, brosur)", image: null },
-                after: { text: "Dokumen analisis kebutuhan website terstruktur (Project Context awal) dan daftar pertanyaan klarifikasi untuk client", image: null }
+                before: { 
+                  title: "Kondisi Awal (Before)", 
+                  text: `Dokumen mentah dari client (seperti PDF company profile, brosur, katalog, atau transkrip chat WA) yang belum terstruktur dan tidak berorientasi teknis.` 
+                },
+                after: { 
+                  title: "Hasil yang Didapatkan (After)", 
+                  text: `Dokumen Project Context awal yang terstruktur, mencakup tujuan website, target pengguna, rancangan sitemap/fitur utama, serta daftar pertanyaan klarifikasi.` 
+                }
               }
             }
           ]
@@ -63,19 +69,7 @@ Susun hasilnya secara terstruktur agar bisa digunakan sebagai acuan pengembangan
 • Mengidentifikasi data atau aset yang masih kurang dan perlu diminta kembali kepada client.`,
           manfaat: `• Memastikan seluruh material website tersedia sebelum masuk tahap desain.
 • Menghindari penundaan proses development karena aset yang belum lengkap.
-• Menjadi inventaris terpusat yang memudahkan akses selama pengerjaan proyek.`,
-          prompting: [
-            {
-              label: "Checklist Aset dengan AI",
-              text: `Anda adalah Content & Asset Organizer.
-Bantu saya menyusun checklist kebutuhan data dan aset website untuk jenis bisnis [sebutkan jenis bisnis].
-Tentukan jenis aset (seperti logo format SVG/PNG, foto produk beresolusi tinggi, copywrite profil, kontak WhatsApp, email) yang wajib dikumpulkan, beserta rekomendasi format file dan struktur penyimpanannya.`,
-              hasil: {
-                before: { text: "Dokumen Project Context dari tahap analisis", image: null },
-                after: { text: "Kumpulan logo, foto, data produk, kontak, testimoni/kredensial, serta checklist aset yang kurang untuk diminta ke client", image: null }
-              }
-            }
-          ]
+• Menjadi inventaris terpusat yang memudahkan akses selama pengerjaan proyek.`
         },
         {
           id: "stage-3",
@@ -101,8 +95,12 @@ Buat struktur halaman yang terdiri dari Hero Section, About Section, Product/Ser
 Gunakan visual hierarchy yang jelas, typography yang mudah dibaca, spacing yang rapi, card design modern, button yang menarik, serta layout yang nyaman digunakan pada desktop maupun mobile.
 Tampilkan desain yang memiliki kesan premium, bersih, profesional, dan berfokus pada pengalaman pengguna.`,
               hasil: {
-                before: { text: "Screenshot referensi desain dari Behance, Dribbble, Awwwards, atau website kompetitor", image: null },
-                after: { text: "Dokumen Design Brief, rekomendasi palet warna, tipografi, struktur seksi layout, dan inspirasi visual UI/UX", image: null }
+                images: [
+                  "/assets/images/hasil_referensi_ui/ux_sticth/contoh1.png",
+                  "/assets/images/hasil_referensi_ui/ux_sticth/contoh2.png",
+                  "/assets/images/hasil_referensi_ui/ux_sticth/contoh3.png",
+                  "/assets/images/hasil_referensi_ui/ux_sticth/contoh4.png"
+                ]
               }
             },
             {
@@ -112,8 +110,8 @@ Analisis desain website pada gambar yang saya upload.
 Identifikasi layout, struktur section, gaya visual, penggunaan warna, typography, komponen UI, serta pola UX yang digunakan.
 Buatkan Design Brief yang dapat dijadikan acuan untuk mendesain website dengan gaya yang serupa tanpa menyalin desain secara langsung.`,
               hasil: {
-                before: { text: "Screenshot referensi desain dari Behance, Dribbble, Awwwards, atau website kompetitor", image: null },
-                after: { text: "Dokumen Design Brief, rekomendasi palet warna, tipografi, struktur seksi layout, dan inspirasi visual UI/UX", image: null }
+                before: { text: "Screenshot referensi desain dari Behance, Dribbble, Awwwards, atau website kompetitor", image: "/assets/images/hasil_referensi_ui/ix_scrennshott/Screenshot 2026-06-24 145822.png" },
+                after: { text: "Hasil generate awal berupa referensi struktur desain. Diperlukan penyesuaian dan iterasi lebih lanjut agar layout dan gaya visual benar-benar presisi sesuai kebutuhan.", image: "/assets/images/hasil_referensi_ui/ix_scrennshott/Screenshot 2026-06-24 155531.png" }
               }
             }
           ]
@@ -140,11 +138,7 @@ Berdasarkan kebutuhan proyek yang telah dianalisis sebelumnya, bantu saya menyus
 Rekomendasikan struktur project, library pendukung yang diperlukan, strategi responsive, strategi SEO, serta praktik terbaik yang perlu diterapkan selama proses pengembangan.
 Pastikan rekomendasi yang diberikan sesuai untuk website modern, mudah dikelola, memiliki performa yang baik, dan mudah dikembangkan di kemudian hari.`,
               hasil: {
-                before: { text: "Project Context, kebutuhan fitur, dan referensi desain", image: null },
-                after: { 
-                  text: "Boilerplate project dengan konfigurasi React + Vite + Tailwind CSS, daftar library pendukung, dan setup awal responsivitas & SEO", 
-                  image: "/assets/images/Screenshot 2026-06-19 155514.png" // Menggunakan screenshot struktur direktori boilerplate project
-                }
+                image: "/assets/images/Screenshot 2026-06-19 155514.png" // Screenshot struktur direktori boilerplate project
               }
             }
           ]
@@ -182,8 +176,44 @@ Berdasarkan seluruh informasi proyek yang telah dikumpulkan sebelumnya, bantu sa
 Gabungkan informasi bisnis, target pengguna, tujuan website, referensi desain, kebutuhan halaman, kebutuhan fitur, strategi konten, dan teknologi yang digunakan menjadi satu konteks proyek yang terstruktur.
 Pastikan hasilnya mudah dipahami dan dapat digunakan sebagai referensi pada tahap pembuatan struktur website, desain, dan pengembangan berikutnya.`,
               hasil: {
-                before: { text: "Seluruh hasil analisis, referensi desain, aset, dan keputusan teknis dari tahap sebelumnya", image: null },
-                after: { text: "Dokumen Master Project Context terstruktur dan rancangan Prompt Awal untuk pembuatan kerangka website menggunakan AI", image: null }
+                before: { 
+                  text: `Kumpulan data dan dokumen proyek (seperti hasil analisis client, referensi desain, aset logo/gambar, dan keputusan teknologi) yang masih tersebar terpisah-pisah, belum memiliki satu dokumen acuan terpadu (single source of truth), sehingga AI belum memahami konteks proyek secara menyeluruh.`, 
+                  image: null 
+                },
+                after: { 
+                  text: `Tersusunnya dokumen "Master Project Context" terstruktur yang mengintegrasikan profil bisnis, target audiens, sitemap halaman, panduan visual, dan spesifikasi fitur. Dilengkapi draf Prompt Awal AI yang siap digunakan sebagai instruksi utama pembuatan struktur kerangka (wireframe/sitemap) website.`, 
+                  image: null 
+                }
+              }
+            },
+            {
+              label: "Contoh Prompt Awal AI",
+              text: `Peran: Anda adalah Senior UX Architect dan React Developer.
+
+Konteks Proyek:
+Saya sedang membangun website profil perusahaan untuk "Raditia Jaya", penyedia layanan konstruksi dan renovasi rumah. Target pengguna adalah pemilik rumah kelas menengah ke atas yang mencari kontraktor terpercaya dengan estetika modern.
+
+Teknologi yang Digunakan:
+- React.js (Vite)
+- Tailwind CSS
+- Lucide React (untuk ikon)
+
+Aturan Kerja:
+1. Desain harus bersih, profesional, menggunakan pendekatan mobile-first, dan responsif.
+2. Gunakan skema warna biru navy sebagai warna dominan dan emerald/gold sebagai aksen.
+3. Kode harus modular dan bersih (clean code).
+
+Tugas Pertama:
+Bantu saya merancang struktur navigasi (Navbar) dan layout halaman beranda (Hero Section) lengkap dengan kode React & Tailwind CSS. Tuliskan kode komponen tersebut secara modular beserta penjelasan singkat untuk setiap section-nya.`,
+              hasil: {
+                before: { 
+                  text: `Dokumen "Master Project Context" dan instruksi awal yang belum diformat ke dalam instruksi terstruktur untuk AI.`, 
+                  image: null 
+                },
+                after: { 
+                  text: `AI merespons secara akurat dengan pemahaman penuh terhadap perannya, siap merancang struktur kerangka atau menulis kode website yang konsisten sesuai identitas visual dan teknologi yang ditentukan.`, 
+                  image: null 
+                }
               }
             }
           ]
@@ -211,8 +241,7 @@ Berdasarkan Project Context yang telah dibuat sebelumnya, bantu saya menyusun ke
 Tentukan sitemap website, halaman yang diperlukan, struktur navbar, struktur footer, section pada setiap halaman, serta alur pengguna yang paling sesuai dengan tujuan website.
 Pastikan struktur yang dibuat mampu menyampaikan informasi secara efektif dan mendukung tujuan bisnis website.`,
               hasil: {
-                before: { text: "Master Project Context dan kebutuhan halaman dari tahap analisis", image: null },
-                after: { text: "Struktur sitemap, kerangka navigasi navbar/footer, urutan seksi per halaman, dan rancangan user flow/CTA", image: null }
+                image: "/assets/images/contoh_hasil_point6/image.png" // Menggunakan screenshot hasil kerangka yang diletakkan pengguna
               }
             }
           ]
@@ -236,33 +265,80 @@ Pastikan struktur yang dibuat mampu menyampaikan informasi secara efektif dan me
 • Memastikan branding bisnis terwakili dengan baik pada website.`,
           prompting: [
             {
-              label: "Identitas Brand Baru",
-              text: `Anda adalah UI Designer dan Design System Specialist.
-Berdasarkan Project Context dan referensi desain yang telah dipilih sebelumnya, bantu saya menentukan desain dan identitas visual website ini.
-Tentukan karakter desain yang paling sesuai seperti Modern, Professional, Corporate, Clean, Premium, Minimalist, Elegant, atau karakter lain yang relevan dengan bisnis.
-Tentukan warna website yang terdiri dari Primary Color, Secondary Color, Accent Color, Background Color, dan Text Color beserta alasan penggunaannya.
-Tentukan typography yang sesuai termasuk Heading Font, Body Font, Font Weight, dan Font Scale.
-Tentukan visual style yang paling cocok seperti Modern Corporate, Minimalist, Glassmorphism, Gradient Style, 3D Elements, atau style lainnya yang sesuai dengan branding bisnis.
-Tentukan style komponen utama seperti Navbar, Button, Card, Form, Input, Modal, Badge, Section Title, dan CTA Button.
-Tentukan layout dan visual hierarchy yang paling sesuai untuk setiap section agar informasi mudah dipahami pengguna.
-Pastikan seluruh desain konsisten, profesional, responsive, mudah digunakan, dan sesuai dengan target pengguna serta tujuan website.`,
+              label: "Styling Langsung Desain dengan AI",
+              text: `Anda adalah UI/UX Designer dan Frontend Specialist.
+
+Tugas:
+Bantu saya menerapkan gaya visual pada kerangka website (wireframe) yang telah dibuat agar menjadi desain visual yang matang, estetik, dan menarik.
+
+Panduan yang Harus Diikuti:
+1. Terapkan palet warna utama dan warna aksen sesuai dengan identitas brand yang telah ditentukan pada dokumen klien di awal.
+2. Atur visual hierarchy (kontras ukuran font, ketebalan, dan jarak) agar bagian penting seperti Headline dan tombol Call-to-Action (CTA) terlihat menonjol.
+3. Tambahkan dekorasi visual modern (seperti shadow halus, border-radius lembut, dan whitespace yang seimbang) tanpa mengubah struktur informasi dasar website.
+4. Pastikan desain visual yang dihasilkan tetap mempertahankan responsivitas layout.`,
               hasil: {
-                before: { text: "Referensi desain, identitas brand, dan Project Context", image: null },
-                after: { text: "Dokumen panduan gaya visual (Style Guide) berisi palet warna, sistem font/tipografi, style komponen UI, dan aset desain visual", image: null }
+                before: { 
+                  text: "Kerangka website (wireframe) monokrom hitam-putih yang sudah terstruktur tetapi belum memiliki gaya visual, warna, dan dekorasi.", 
+                  image: "/assets/images/contoh_hasil_point6/image.png" 
+                },
+                after: { 
+                  text: "Desain mockup visual matang (High-Fidelity) yang telah menerapkan palet warna brand, tipografi, serta gaya komponen UI yang estetik.", 
+                  image: "/assets/images/hasil_point7/image.png" 
+                }
               }
             },
             {
               label: "Menggunakan Stitch",
               text: `Anda adalah Frontend Developer.
-Saya telah membuat desain website menggunakan Stitch dan mengekspor hasilnya ke dalam format HTML.
-Saya akan memberikan source code project React.js yang sedang saya kembangkan serta file HTML hasil export dari Stitch.
-Analisis kedua file tersebut dan bantu saya menyesuaikan tampilan website pada project React.js agar semirip mungkin dengan desain yang terdapat pada file HTML hasil export Stitch.
-Sesuaikan layout, struktur section, spacing, typography, warna, komponen UI, visual hierarchy, serta responsive behavior.
-Gunakan React.js, Vite, dan Tailwind CSS sebagai standar pengembangan, serta pertahankan struktur project yang sudah ada.
-Pastikan hasil akhir memiliki tampilan yang konsisten dengan desain Stitch tanpa merusak fungsi yang telah ada pada website.`,
+Saya memiliki kerangka website (wireframe) yang telah dibuat pada tahap sebelumnya. Saya juga telah membuat desain visualnya menggunakan Stitch dan mengekspor hasilnya ke dalam format HTML.
+Bantu saya menerapkan desain visual dari file HTML export Stitch tersebut ke dalam kerangka website (wireframe) React/Tailwind yang sudah ada.
+Analisis struktur kerangka website saya dan file HTML Stitch, lalu sesuaikan layout (tata letak seksi, susunan kolom, posisi elemen), typography (jenis font, ukuran, ketebalan, letter-spacing), warna (skema warna latar belakang dan teks), spacing (padding/margin), style card/button, dan atmosfer visual keseluruhan agar tampilannya semirip mungkin dengan desain Stitch.
+PENTING: Ambil dan terapkan seluruh gaya desain, tata letak, font, warna, dan komponen visual tersebut secara penuh. Jangan sekali-kali mengubah, mengganti, menerjemahkan, atau menyesuaikan konten teks, label form, placeholder, dan informasi tulisan asli yang ada pada file kerangka website saya.
+Pastikan hasil akhir responsif dan tetap mempertahankan struktur informasi dari kerangka dasar website.`,
               hasil: {
-                before: { text: "Referensi desain, identitas brand, dan Project Context", image: null },
-                after: { text: "Dokumen panduan gaya visual (Style Guide) berisi palet warna, sistem font/tipografi, style komponen UI, dan aset desain visual", image: null }
+                before: { 
+                  text: "Kerangka website (wireframe) monokrom hasil Tahap 6.", 
+                  image: "/assets/images/contoh_hasil_point6/image.png" 
+                },
+                after: { 
+                  title: "Referensi Stitch",
+                  text: "Referensi gaya desain & warna dari Stitch yang digunakan sebagai acuan.", 
+                  images: [
+                    "/assets/images/hasil_referensi_ui/ux_sticth/contoh1.png",
+                    "/assets/images/hasil_referensi_ui/ux_sticth/contoh2.png",
+                    "/assets/images/hasil_referensi_ui/ux_sticth/contoh3.png"
+                  ]
+                },
+                afternya: {
+                  title: "Hasil Akhir Website",
+                  text: "Desain website React/Tailwind setelah menerapkan gaya visual dan warna dari Stitch.",
+                  image: "/assets/images/hasil_point7/image copy.png"
+                }
+              }
+            },
+            {
+              label: "Menggunakan Screenshot Referensi",
+              text: `Anda adalah UI/UX Designer dan Frontend Specialist.
+Saya memiliki kerangka website (wireframe) dalam format HTML/React dan sebuah gambar screenshot referensi desain website yang saya upload.
+Analisis gambar screenshot referensi tersebut secara menyeluruh, mencakup tata letak (layout seksi, susunan kolom, arah fleksibilitas), typography (gaya font, berat, ukuran, letter-spacing), skema warna, spasi (margin/padding), gaya card/button, bayangan, dan atmosfer visual keseluruhan.
+Bantu saya menerapkan seluruh elemen gaya desain visual, tata letak seksi, tipografi, dan gaya komponen tersebut pada file kerangka website (wireframe) React/Tailwind saya agar memiliki tampilan yang identik secara visual, modern, dan profesional dengan screenshot referensi.
+PENTING: Terapkan seluruh gaya tata letak, warna, font, dan desain komponen secara penuh. Jangan pernah mengubah, mengganti, menghapus, atau menerjemahkan konten teks, label form, placeholder, dan informasi tulisan asli yang ada pada kerangka website saya.
+Pastikan hasil akhir responsif dan tetap mempertahankan struktur informasi dari kerangka dasar website.`,
+              hasil: {
+                before: { 
+                  text: "Kerangka website (wireframe) monokrom hasil Tahap 6.", 
+                  image: "/assets/images/contoh_hasil_point6/image.png" 
+                },
+                after: { 
+                  title: "Referensi Screenshot",
+                  text: "Gambar tangkapan layar (screenshot) referensi desain dari website lain yang digunakan sebagai acuan visual.", 
+                  image: "/assets/images/hasil_point7/image copy 3.png" 
+                },
+                afternya: {
+                  title: "Hasil Akhir Website",
+                  text: "Desain website React/Tailwind setelah menerapkan gaya visual dan warna dari screenshot referensi.",
+                  image: "/assets/images/hasil_point7/image copy 2.png"
+                }
               }
             }
           ]
@@ -277,27 +353,27 @@ Pastikan hasil akhir memiliki tampilan yang konsisten dengan desain Stitch tanpa
       children: [
         {
           id: "stage-8",
-          title: "Pengembangan Website Menggunakan AI",
+          title: "Pengembangan dan Penyesuaian Website",
           type: "stage",
-          tujuan: `Mengembangkan website berdasarkan Project Context, kerangka website, desain yang telah ditentukan, dan referensi yang telah dipilih dengan bantuan AI untuk mempercepat proses development.`,
-          aktivitas: `• Membuat struktur project React.js menggunakan Vite.
-• Membuat routing website.
-• Membuat layout utama website.
-• Membuat halaman website sesuai sitemap.
-• Membuat section berdasarkan kerangka website.
+          tujuan: `Mengembangkan dan menyesuaikan website berdasarkan Project Context, kerangka website, desain yang telah ditentukan, dan referensi yang telah dipilih dengan bantuan AI untuk mempercepat proses development.`,
+          aktivitas: `• Mengembangkan struktur project React.js menggunakan Vite.
+• Menyesuaikan routing website.
+• Menyesuaikan layout utama website.
+• Mengembangkan halaman website sesuai sitemap.
+• Menyesuaikan seksi (section) berdasarkan kerangka website.
 • Mengimplementasikan desain yang telah ditentukan sebelumnya.
 • Mengintegrasikan hasil referensi dari Stitch atau desain lainnya ke dalam project.
 • Mengembangkan komponen secara bertahap menggunakan AI.
 • Melakukan evaluasi dan perbaikan secara berkala selama proses development.
-• Menjaga konsistensi desain dan struktur kode selama proses pengembangan.`,
+• Menjaga konsistensi desain dan struktur kode selama proses pengembangan dan penyesuaian.`,
           manfaat: `• Mempercepat proses coding dengan bantuan AI.
-• Menghasilkan kode yang rapi dan terstruktur.
-• Memudahkan iterasi dan perubahan selama pengembangan.`,
+• Menghasilkan kode yang rapi, adaptif, dan terstruktur.
+• Memudahkan iterasi dan penyesuaian selama pengembangan.`,
           prompting: [
             {
-              label: "Membuat Halaman",
+              label: "Mengembangkan Halaman",
               text: `Anda adalah Frontend Developer.
-Buatkan halaman [Nama Halaman] menggunakan React.js, Vite, dan Tailwind CSS.
+Kembangkan dan sesuaikan halaman [Nama Halaman] menggunakan React.js, Vite, dan Tailwind CSS.
 Gunakan Project Context, struktur website, dan design direction yang telah ditentukan sebelumnya sebagai acuan utama.
 Pastikan desain konsisten, responsive, mudah dipelihara, dan mengikuti standar modern website development.`,
               hasil: {
@@ -306,9 +382,9 @@ Pastikan desain konsisten, responsive, mudah dipelihara, dan mengikuti standar m
               }
             },
             {
-              label: "Membuat Section",
+              label: "Mengembangkan Section",
               text: `Anda adalah Frontend Developer.
-Buatkan section [Nama Section] untuk website ini menggunakan React.js dan Tailwind CSS.
+Kembangkan dan sesuaikan seksi [Nama Section] untuk website ini menggunakan React.js dan Tailwind CSS.
 Sesuaikan dengan design direction yang telah ditentukan sebelumnya.
 Pastikan layout rapi, visual hierarchy jelas, responsive, dan mudah dikembangkan pada tahap berikutnya.`,
               hasil: {
@@ -330,7 +406,7 @@ Sesuaikan layout, warna, typography, spacing, komponen UI, dan responsive behavi
             {
               label: "Menambahkan Fitur",
               text: `Anda adalah Frontend Developer.
-Tambahkan fitur [Nama Fitur] ke dalam website yang sedang dikembangkan.
+Integrasikan dan kembangkan fitur [Nama Fitur] ke dalam website yang sedang disesuaikan.
 Pastikan fitur terintegrasi dengan struktur project yang sudah ada, memiliki performa yang baik, responsive, mudah digunakan, dan sesuai dengan kebutuhan website.`,
               hasil: {
                 before: { text: "Project Context, kerangka website, dan Style Guide dari tahap sebelumnya", image: null },
@@ -340,7 +416,7 @@ Pastikan fitur terintegrasi dengan struktur project yang sudah ada, memiliki per
             {
               label: "Standarisasi Kode",
               text: `Anda adalah Frontend Developer.
-Saat membuat atau mengubah kode, gunakan struktur yang rapi, mudah dipahami, dan mudah dipelihara.
+Saat mengembangkan atau menyesuaikan kode, gunakan struktur yang rapi, mudah dipahami, dan mudah dipelihara.
 Setiap fungsi JavaScript wajib memiliki komentar deskriptif di atas deklarasi fungsi yang menjelaskan tujuan fungsi tersebut.
 Tambahkan komentar singkat pada bagian kode yang penting untuk membantu proses maintenance dan pengembangan di masa depan.`,
               hasil: {
@@ -611,43 +687,7 @@ Pastikan hasil akhir lebih rapi, konsisten, mudah dipahami, dan siap digunakan p
 • Memastikan seluruh fitur bekerja sesuai kebutuhan client.`,
           manfaat: `• Memastikan website bebas bug sebelum dipublikasikan.
 • Meningkatkan kepuasan pengguna dengan website yang stabil.
-• Mengurangi risiko crash atau error di production.`,
-          prompting: [
-            {
-              label: "Audit Source Code",
-              text: `Anda adalah Website QA Auditor.
-Analisis source code website yang saya berikan.
-Lakukan audit terhadap struktur halaman, navigasi, fitur, form, validasi, error handling, responsive behavior, dan kualitas implementasi frontend.
-Identifikasi bug, potensi error, atau area yang perlu diperbaiki sebelum website masuk ke production.`,
-              hasil: {
-                before: { text: "Source code website atau screenshot untuk quality check", image: null },
-                after: { text: "Laporan Quality Assurance bebas bug, form validasi berfungsi dengan benar, tautan WhatsApp aktif, dan zero console errors", image: null }
-              }
-            },
-            {
-              label: "Audit Screenshot",
-              text: `Anda adalah Website QA Auditor.
-Analisis screenshot website yang saya upload.
-Identifikasi potensi masalah pada layout, visual, konsistensi desain, typography, spacing, navigasi, CTA, dan pengalaman pengguna.
-Berikan rekomendasi perbaikan yang perlu dilakukan sebelum website dipublikasikan.`,
-              hasil: {
-                before: { text: "Source code website atau screenshot untuk quality check", image: null },
-                after: { text: "Laporan Quality Assurance bebas bug, form validasi berfungsi dengan benar, tautan WhatsApp aktif, dan zero console errors", image: null }
-              }
-            },
-            {
-              label: "Audit Kualitas Menyeluruh",
-              text: `Anda adalah Website QA Auditor.
-Analisis website yang saya berikan dan lakukan quality check secara menyeluruh.
-Evaluasi seluruh halaman, navigasi, tombol CTA, form, validasi input, link, fitur website, responsive behavior, performa dasar, dan pengalaman pengguna.
-Identifikasi bug, error, inkonsistensi tampilan, masalah fungsional, serta area yang masih perlu diperbaiki sebelum website dipublikasikan.
-Berikan daftar temuan berdasarkan prioritas dan tingkat dampaknya terhadap kualitas website.`,
-              hasil: {
-                before: { text: "Source code website atau screenshot untuk quality check", image: null },
-                after: { text: "Laporan Quality Assurance bebas bug, form validasi berfungsi dengan benar, tautan WhatsApp aktif, dan zero console errors", image: null }
-              }
-            }
-          ]
+• Mengurangi risiko crash atau error di production.`
         },
         {
           id: "stage-14",
@@ -667,19 +707,7 @@ Berikan daftar temuan berdasarkan prioritas dan tingkat dampaknya terhadap kuali
 • Memastikan seluruh halaman dan fitur tetap berjalan dengan baik setelah deployment.`,
           manfaat: `• Website dapat diakses oleh pengguna secara online.
 • Memastikan website berjalan di lingkungan production yang sebenarnya.
-• Menjadi titik awal operasional bisnis secara digital.`,
-          prompting: [
-            {
-              label: "Panduan Deployment",
-              text: `Anda adalah Hosting & Deployment Guide.
-Bantu saya menyiapkan build dan deploy untuk web React + Vite + Tailwind CSS.
-Berikan petunjuk langkah demi langkah untuk menjalankan build lokal, mendiagnosis jika terjadi kegagalan build production bundle, serta cara hosting di platform modern (Vercel, Netlify, Github Pages, atau cPanel) beserta konfigurasi routing agar tidak terjadi error 404 pada routing SPA.`,
-              hasil: {
-                before: { text: "Source code website yang siap untuk build dan deployment", image: null },
-                after: { text: "Bundel file produksi statis (folder dist/build) yang berhasil diunggah di hosting dan dapat diakses online via domain", image: null }
-              }
-            }
-          ]
+• Menjadi titik awal operasional bisnis secara digital.`
         },
         {
           id: "stage-15",

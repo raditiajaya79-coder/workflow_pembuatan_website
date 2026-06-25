@@ -141,7 +141,10 @@ Rekomendasikan struktur project, library pendukung yang diperlukan, strategi res
 Pastikan rekomendasi yang diberikan sesuai untuk website modern, mudah dikelola, memiliki performa yang baik, dan mudah dikembangkan di kemudian hari.`,
               hasil: {
                 before: { text: "Project Context, kebutuhan fitur, dan referensi desain", image: null },
-                after: { text: "Boilerplate project dengan konfigurasi React + Vite + Tailwind CSS, daftar library pendukung, dan setup awal responsivitas & SEO", image: null }
+                after: { 
+                  text: "Boilerplate project dengan konfigurasi React + Vite + Tailwind CSS, daftar library pendukung, dan setup awal responsivitas & SEO", 
+                  image: "/assets/images/Screenshot 2026-06-19 155514.png" // Menggunakan screenshot struktur direktori boilerplate project
+                }
               }
             }
           ]

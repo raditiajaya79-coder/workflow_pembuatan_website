@@ -96,12 +96,13 @@ export default function App() {
           </h1>
         </div>
 
+
         {/* Sisi Kanan: Kontrol Tema */}
         <div className="flex items-center gap-4">
           {/* Tombol Pengubah Tema Terang/Gelap */}
           <button
             onClick={toggleTheme}
-            className="p-2.5 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-350 rounded-xl border border-slate-200/50 dark:border-slate-800/85 transition-all shadow-sm"
+            className="p-2.5 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 rounded-xl border border-slate-200/50 dark:border-slate-800/85 transition-all shadow-sm"
             title={isDarkMode ? "Ganti ke Mode Terang" : "Ganti ke Mode Gelap"}
           >
             {isDarkMode ? <Sun className="w-5 h-5 text-amber-500" /> : <Moon className="w-5 h-5 text-indigo-600" />}

@@ -94,7 +94,8 @@ export function MindMapCanvas({
   const col5Ref = useRef(null);
   
   // State navigasi horizontal (Multi-Select)
-  const [activeCategories, setActiveCategories] = useState(["tujuan"]);
+  // Diinisialisasi sebagai array kosong agar tidak ada detail kategori yang langsung terbuka secara otomatis
+  const [activeCategories, setActiveCategories] = useState([]);
   const [copiedPrompts, setCopiedPrompts] = useState({});
   const [connections, setConnections] = useState([]);
   const [showHasilFor, setShowHasilFor] = useState([]);
@@ -142,8 +143,11 @@ export function MindMapCanvas({
 
   // Reset category saat stage berubah
   useEffect(() => {
+    // Mengosongkan data salinan teks prompt yang tersimpan
     setCopiedPrompts({});
-    setActiveCategories(["tujuan"]);
+    // Mengatur activeCategories menjadi array kosong agar panel detail ditutup secara default saat berpindah tahapan
+    setActiveCategories([]);
+    // Menghapus status tampilan luaran hasil prompt yang terbuka
     setShowHasilFor([]);
   }, [currentStageIndex]);
 
@@ -265,6 +269,20 @@ export function MindMapCanvas({
     };
   }, [currentStageIndex, activeCategories, activePhase.id, stages.length, prompts.length, showHasilFor]);
 
+  // Menggulung stage aktif ke dalam area pandang list secara otomatis
+  useEffect(() => {
+    // Mengambil elemen stage aktif berdasarkan ID DOM-nya
+    const activeEl = document.getElementById(`node-stage-${currentStageIndex}`);
+    // Jika elemen ditemukan dan ref kontainer list valid
+    if (activeEl && stageListRef.current) {
+      // Menggulung elemen secara halus agar berada di tengah-tengah list container
+      activeEl.scrollIntoView({
+        behavior: "smooth",
+        block: "nearest",
+      });
+    }
+  }, [currentStageIndex]);
+
   // Urutan render untuk memastikan stack card tidak berantakan
   const orderedCatIds = ['tujuan', 'aktivitas', 'manfaat', ...prompts.map((_, i) => `prompt-${i}`)];
   const visibleCategories = orderedCatIds.filter(id => activeCategories.includes(id));
@@ -312,8 +330,8 @@ export function MindMapCanvas({
       className="relative w-full h-full bg-slate-50 dark:bg-slate-950 overflow-x-auto overflow-y-hidden p-6 select-none transition-colors duration-300 canvas-scroll-container detail-scroll-area"
     >
       {/* Background Ornaments */}
-      <div className="absolute top-[0%] left-[10%] w-[45rem] h-[45rem] rounded-full bg-indigo-400/8 dark:bg-indigo-600/8 blur-[10rem] pointer-events-none z-0 fixed" />
-      <div className="absolute bottom-[0%] right-[10%] w-[50rem] h-[50rem] rounded-full bg-emerald-400/8 dark:bg-emerald-600/8 blur-[12rem] pointer-events-none z-0 fixed" />
+      <div className="absolute top-[0%] left-[10%] w-[45rem] h-[45rem] rounded-full bg-indigo-400/8 dark:bg-indigo-600/8 blur-[10rem] pointer-events-none z-0" />
+      <div className="absolute bottom-[0%] right-[10%] w-[50rem] h-[50rem] rounded-full bg-emerald-400/8 dark:bg-emerald-600/8 blur-[12rem] pointer-events-none z-0" />
 
       <div 
         className="absolute inset-0 pointer-events-none opacity-[0.35] dark:opacity-[0.12] min-w-max" 
@@ -347,7 +365,7 @@ export function MindMapCanvas({
         </div>
 
         {/* KOLOM 2: List of 15 Stages */}
-        <div className="flex-shrink-0 flex flex-col gap-5 xl:gap-6 py-10 h-full overflow-y-auto pr-4 detail-scroll-area relative z-10">
+        <div ref={stageListRef} className="flex-shrink-0 flex flex-col gap-5 xl:gap-6 py-10 h-full overflow-y-auto pr-4 detail-scroll-area relative z-10">
           {stages.map((stage, idx) => {
             const isActive = idx === currentStageIndex;
             const stagePhase = workflowData.children.find(p => p.children.some(s => s.id === stage.id)) || { color: "#6366f1", title: "" };
@@ -443,8 +461,8 @@ export function MindMapCanvas({
                 const showDirectly = !prompt?.text;
                 
                 return (
-                  // Wadah pembungkus konten utama prompt dengan perataan flex dan border dinamis
-                  <div key={catId} id={`node-content-${catId}`} className="p-6 xl:p-8 bg-white dark:bg-slate-900/80 backdrop-blur-xl rounded-3xl border border-slate-200/80 dark:border-slate-800/50 shadow-2xl transition-all duration-500 animate-fade-in" style={{ borderTop: `0.4rem solid ${activePhase.color}` }}>
+                  // Wadah pembungkus konten utama prompt dengan perataan flex dan border dinamis (ditambahkan relative untuk meletakkan tombol di tepi luar)
+                  <div key={catId} id={`node-content-${catId}`} className="relative p-6 xl:p-8 bg-white dark:bg-slate-900/80 backdrop-blur-xl rounded-3xl border border-slate-200/80 dark:border-slate-800/50 shadow-2xl transition-all duration-500 animate-fade-in" style={{ borderTop: `0.4rem solid ${activePhase.color}` }}>
                     {/* Header judul konten dengan ikon kondisional (CheckCircle untuk hasil langsung, Terminal untuk prompt) */}
                     <h3 className="text-[1.2rem] xl:text-[1.4rem] font-black text-slate-800 dark:text-white flex items-center gap-2 mb-4">
                       {/* Kondisional rendering ikon utama berdasarkan model tampilan langsung */}
@@ -460,14 +478,14 @@ export function MindMapCanvas({
                     </h3>
                     
                     {/* Kondisional perutean rendering: tampilkan hasil langsung atau terminal prompt */}
-                    {showDirectly ? (
+                    {showDirectly && prompt?.hasil ? (
                       // Wadah pembungkus visualisasi hasil yang disajikan secara langsung tanpa perantara tombol
                       <div className="flex flex-col gap-4">
-                        {/* Memeriksa apakah luaran hasil menyertakan array galeri gambar */}
+                        {/* Memeriksa apakah luaran hasil menyertakan array galeri gambar dengan aman */}
                         {prompt.hasil.images && prompt.hasil.images.length > 0 ? (
                           // Kontainer carousel gambar horizontal dengan dukungan scrollbar minimalis
                           <div className="flex flex-row overflow-x-auto gap-3 pb-3 snap-x scrollbar-thin scrollbar-thumb-slate-300 dark:scrollbar-thumb-slate-600">
-                            {/* Melakukan pemetaan array gambar ke elemen img interaktif */}
+                            {/* Melakukan pemetaan array gambar ke elemen img interaktif dengan aman */}
                             {prompt.hasil.images.map((imgUrl, i) => (
                               // Gambar hasil yang dapat diklik untuk di-zoom dengan style transisi hover
                               <img 
@@ -500,12 +518,12 @@ export function MindMapCanvas({
                               <p className="text-[0.85rem] text-slate-700 dark:text-slate-300 leading-relaxed whitespace-pre-line">
                                 {prompt.hasil.before?.text}
                               </p>
-                              {/* Render gambar before secara kondisional jika tersedia */}
+                              {/* Render gambar before secara kondisional jika tersedia secara aman */}
                               {prompt.hasil.before?.image && (
                                 <img 
-                                  src={prompt.hasil.before.image} 
+                                  src={prompt.hasil.before?.image} 
                                   onClick={() => {
-                                    setZoomImages([prompt.hasil.before.image]);
+                                    setZoomImages([prompt.hasil.before?.image]);
                                     setZoomIndex(0);
                                   }}
                                   className="mt-2 w-full rounded-lg max-h-[14rem] object-contain bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 cursor-zoom-in" 
@@ -524,12 +542,12 @@ export function MindMapCanvas({
                               <p className="text-[0.85rem] text-slate-800 dark:text-slate-200 leading-relaxed whitespace-pre-line">
                                 {prompt.hasil.after?.text}
                               </p>
-                              {/* Render gambar after secara kondisional jika tersedia */}
+                              {/* Render gambar after secara kondisional jika tersedia secara aman */}
                               {prompt.hasil.after?.image && (
                                 <img 
-                                  src={prompt.hasil.after.image} 
+                                  src={prompt.hasil.after?.image} 
                                   onClick={() => {
-                                    setZoomImages([prompt.hasil.after.image]);
+                                    setZoomImages([prompt.hasil.after?.image]);
                                     setZoomIndex(0);
                                   }}
                                   className="mt-2 w-full rounded-lg max-h-[14rem] object-contain bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 cursor-zoom-in" 
@@ -574,31 +592,45 @@ export function MindMapCanvas({
                             </code>
                           </div>
                         </div>
-                        {/* Menampilkan tombol trigger hasil jika objek hasil tersedia */}
-                        {prompt?.hasil && (
-                          // Wrapper tombol aksi hasil dengan perataan kanan
-                          <div className="mt-5 flex justify-end">
-                            {/* Tombol pemicu buka/tutup kolom kelima hasil */}
-                            <button
-                              onClick={() => toggleHasil(catId)}
-                              className="flex items-center gap-2 px-4 py-2 rounded-xl text-[0.85rem] font-bold transition-all border shadow-sm hover:shadow-md"
-                              style={{ 
-                                backgroundColor: showHasilFor.includes(catId) ? `${activePhase.color}15` : 'transparent',
-                                borderColor: activePhase.color,
-                              }}
-                            >
-                              {/* Ikon check circle pendukung */}
-                              <CheckCircle2 className="w-4 h-4" style={{ color: activePhase.color }} />
-                              {/* Label tombol dinamis sesuai state visibilitas */}
-                              <span className="dark:text-slate-100 text-slate-800" style={{ color: showHasilFor.includes(catId) ? activePhase.color : undefined }}>
-                                {showHasilFor.includes(catId) 
-                                  ? ((activeStage.id === "stage-1" || activeStage.id === "stage-5") ? "Sembunyikan Hasil" : "Sembunyikan Contoh Hasil") 
-                                  : ((activeStage.id === "stage-1" || activeStage.id === "stage-5") ? "Lihat Hasil yang Didapatkan" : "Lihat Contoh Hasil")}
-                              </span>
-                            </button>
-                          </div>
-                        )}
                       </>
+                    )}
+
+                    {/* Menampilkan tombol trigger hasil di bagian bawah kartu jika objek hasil tersedia */}
+                    {prompt?.hasil && (
+                      // Kontainer footer kartu dengan garis pembatas atas tipis dan tata letak flex sejajar menyamping
+                      <div className="mt-5 pt-4 border-t border-slate-150 dark:border-slate-800/80 flex items-center justify-between">
+                        {/* Lencana status penunjuk ketersediaan contoh hasil */}
+                        <div className="flex items-center gap-2">
+                          {/* Ikon lingkaran centang hijau dengan warna dinamis sesuai fase */}
+                          <CheckCircle2 className="w-4 h-4" style={{ color: activePhase.color }} />
+                          {/* Label teks penunjuk ketersediaan hasil */}
+                          <span className="text-[0.75rem] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+                            Hasil Tersedia
+                          </span>
+                        </div>
+                        {/* Tombol aksi interaktif untuk menampilkan/menyembunyikan panel hasil di Kolom 5 */}
+                        <button
+                          // Aksi klik untuk mengubah status visibilitas hasil
+                          onClick={() => toggleHasil(catId)}
+                          // Styling tombol dengan kecocokan warna fase, bayangan tipis, dan transisi hover skala halus
+                          className="flex items-center gap-2 px-4 py-2 rounded-xl text-[0.8rem] font-black transition-all border shadow-sm hover:shadow-md hover:scale-[1.02] active:scale-95 bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700"
+                          style={{ 
+                            // Mengatur latar belakang transparan/semi-warna jika aktif
+                            backgroundColor: showHasilFor.includes(catId) ? `${activePhase.color}15` : 'transparent',
+                            // Menyamakan warna batas tombol dengan warna fase aktif
+                            borderColor: activePhase.color,
+                            // Menyamakan warna teks tombol dengan warna fase aktif
+                            color: activePhase.color
+                          }}
+                        >
+                          {/* Label dinamis berdasarkan apakah hasil sedang ditampilkan */}
+                          <span>
+                            {showHasilFor.includes(catId) ? "Sembunyikan Hasil" : "Lihat Contoh Hasil"}
+                          </span>
+                          {/* Ikon penunjuk arah chevron yang berotasi 180 derajat ketika panel hasil terbuka */}
+                          <ChevronRight className={`w-4 h-4 transition-transform duration-300 ${showHasilFor.includes(catId) ? "rotate-180" : ""}`} />
+                        </button>
+                      </div>
                     )}
                   </div>
                 );
@@ -728,15 +760,15 @@ export function MindMapCanvas({
                             {/* Lencana penanda After dengan judul kustom atau bawaan */}
                             <span className="px-2 py-0.5 w-max text-[0.65rem] font-bold rounded bg-emerald-500 text-white uppercase tracking-widest">
                               {/* Menampilkan judul after */}
-                              {prompt.hasil.after?.title || "After"}
+                              {prompt?.hasil?.after?.title || "After"}
                             </span>
                             {/* Teks penjelasan After dengan pelestarian baris baru dan bullet list terformat */}
                             <p className="text-[0.85rem] text-slate-800 dark:text-slate-200 leading-relaxed whitespace-pre-line">
                               {/* Konten penjelasan kondisi sesudah */}
-                              {prompt.hasil.after?.text}
+                              {prompt?.hasil?.after?.text}
                             </p>
                             {/* Menampilkan preview gambar After jika properti gambar tersedia */}
-                            {prompt.hasil.after?.image && (
+                            {prompt?.hasil?.after?.image && (
                               // Tag preview gambar after dengan event click zoom dan kursor zoom-in
                               <img 
                                 // URL gambar pendukung after
@@ -787,23 +819,23 @@ export function MindMapCanvas({
                             <div className="flex flex-col gap-2 p-3.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900/50">
                               {/* Lencana penanda Afternya dengan judul kustom atau bawaan */}
                               <span className="px-2 py-0.5 w-max text-[0.65rem] font-bold rounded bg-indigo-500 text-white uppercase tracking-widest">
-                                {/* Menampilkan judul afternya */}
-                                {prompt.hasil.afternya.title || "Setelah Itu"}
+                                {/* Menampilkan judul afternya secara aman */}
+                                {prompt.hasil.afternya?.title || "Setelah Itu"}
                               </span>
                               {/* Teks penjelasan Afternya dengan pelestarian baris baru agar list mudah dibaca */}
                               <p className="text-[0.85rem] text-slate-800 dark:text-slate-200 leading-relaxed whitespace-pre-line">
                                 {/* Konten penjelasan langkah selanjutnya */}
-                                {prompt.hasil.afternya.text}
+                                {prompt.hasil.afternya?.text}
                               </p>
-                              {/* Menampilkan preview gambar Afternya jika properti gambar tersedia */}
-                              {prompt.hasil.afternya.image && (
+                              {/* Menampilkan preview gambar Afternya jika properti gambar tersedia secara aman */}
+                              {prompt.hasil.afternya?.image && (
                                 // Tag preview gambar afternya dengan event click zoom dan kursor zoom-in
                                 <img 
                                   // URL gambar pendukung afternya
-                                  src={prompt.hasil.afternya.image} 
+                                  src={prompt.hasil.afternya?.image} 
                                   // Event handler click untuk memperbesar gambar sebagai list tunggal
                                   onClick={() => {
-                                    setZoomImages([prompt.hasil.afternya.image]);
+                                    setZoomImages([prompt.hasil.afternya?.image]);
                                     setZoomIndex(0);
                                   }}
                                   // Pembatasan tinggi maksimal gambar dengan cursor zoom-in
@@ -828,12 +860,27 @@ export function MindMapCanvas({
         <div className="absolute inset-0 pointer-events-none z-0 w-full h-full">
           <svg className="w-full h-full pointer-events-none" style={{ minWidth: '100%', minHeight: '100%' }}>
             <defs>
-              {workflowData.children.map((phase) => (
-                <linearGradient key={`grad-${phase.id}`} id={`grad-${phase.id}`} x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stopColor={phase.color} stopOpacity="1" />
-                  <stop offset="100%" stopColor={phase.color === "#6366f1" ? "#818cf8" : phase.color === "#10b981" ? "#34d399" : phase.color === "#f43f5e" ? "#fb7185" : "#a78bfa"} stopOpacity="0.8" />
-                </linearGradient>
-              ))}
+              {workflowData.children.map((phase) => {
+                // Mendapatkan warna gradien ujung yang sesuai dan serasi untuk masing-masing fase
+                const getGradientEndColor = (color) => {
+                  // Peta warna transisi gradien yang harmonis
+                  const colorMapping = {
+                    "#3b82f6": "#60a5fa", // Biru (Fase 1) -> Biru muda
+                    "#8b5cf6": "#a78bfa", // Ungu (Fase 2) -> Ungu muda
+                    "#ec4899": "#f472b6", // Pink (Fase 3) -> Pink muda
+                    "#f59e0b": "#fbbf24", // Amber (Fase 4) -> Amber muda
+                    "#10b981": "#34d399"  // Hijau (Fase 5) -> Hijau muda
+                  };
+                  // Kembalikan warna pemetaan atau warna dasar jika tidak terdaftar
+                  return colorMapping[color] || color;
+                };
+                return (
+                  <linearGradient key={`grad-${phase.id}`} id={`grad-${phase.id}`} x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stopColor={phase.color} stopOpacity="1" />
+                    <stop offset="100%" stopColor={getGradientEndColor(phase.color)} stopOpacity="0.8" />
+                  </linearGradient>
+                );
+              })}
             </defs>
 
             {connections.map((conn) => {

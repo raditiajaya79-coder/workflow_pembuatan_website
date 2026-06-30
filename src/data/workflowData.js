@@ -220,28 +220,29 @@ Bantu saya merancang struktur navigasi (Navbar) dan layout halaman beranda (Hero
         },
         {
           id: "stage-6",
-          title: "Membuat Kerangka Website",
+          title: "Membuat Kerangka/Prototype Website",
           type: "stage",
-          tujuan: `Menyusun struktur website berdasarkan Project Context yang telah dibuat agar memiliki alur informasi yang jelas sebelum masuk ke tahap desain dan pengembangan.`,
+          tujuan: `Menyusun struktur dan rancangan interaktif (prototype) website berdasarkan Project Context yang telah dibuat agar memiliki alur informasi dan navigasi yang jelas sebelum masuk ke tahap desain visual dan pengembangan.`,
           aktivitas: `• Menentukan sitemap website.
 • Menentukan halaman yang dibutuhkan.
 • Menentukan struktur navigasi (navbar dan footer).
 • Menentukan section pada setiap halaman.
 • Menentukan urutan informasi yang akan ditampilkan.
-• Menentukan user flow dan call-to-action utama.
-• Memastikan struktur website mendukung tujuan bisnis dan kebutuhan pengguna.`,
-          manfaat: `• Memiliki peta website yang jelas sebelum mulai mendesain.
-• Memastikan alur informasi logis dan mudah dipahami pengguna.
-• Menjadi panduan saat proses coding dan implementasi.`,
+• Menentukan alur interaksi pengguna (user flow/clickable prototype) dan call-to-action utama.
+• Memastikan struktur serta alur website mendukung tujuan bisnis dan kebutuhan pengguna.`,
+          manfaat: `• Memiliki peta dan alur interaksi website yang jelas sebelum mulai mendesain.
+• Memastikan navigasi logis, fungsional, dan mudah dipahami pengguna.
+• Menjadi acuan interaktif saat proses coding dan implementasi.`,
           prompting: [
             {
-              label: "Susun Kerangka Website",
-              text: `Anda adalah Website Information Architect.
-Berdasarkan Project Context yang telah dibuat sebelumnya, bantu saya menyusun kerangka website yang terstruktur dan mudah dipahami pengguna.
-Tentukan sitemap website, halaman yang diperlukan, struktur navbar, struktur footer, section pada setiap halaman, serta alur pengguna yang paling sesuai dengan tujuan website.
-Pastikan struktur yang dibuat mampu menyampaikan informasi secara efektif dan mendukung tujuan bisnis website.`,
+              label: "Susun Kerangka/Prototype Website",
+              text: `Anda adalah Website Information Architect dan UX Designer.
+Berdasarkan Project Context yang telah dibuat sebelumnya, bantu saya merancang kerangka (wireframe/sitemap) dan kode dasar prototype interaktif.
+Tentukan sitemap, halaman, struktur navbar, footer, serta seksi pada setiap halaman.
+Tuliskan kode HTML dan CSS Vanilla (atau komponen React/Tailwind) yang mewakili kerangka/wireframe interaktif ini secara modular.
+Pastikan strukturnya mematuhi aturan responsif (menggunakan rem/%, max-width, fluid typography dengan clamp, hamburger mobile menu, dan form leads yang dapat di-reset).`,
               hasil: {
-                image: "/assets/images/contoh_hasil_point6/image.png" // Menggunakan screenshot hasil kerangka yang diletakkan pengguna
+                image: "/assets/images/contoh_hasil_point6/image.png" 
               }
             }
           ]
@@ -355,12 +356,12 @@ Pastikan hasil akhir responsif dan tetap mempertahankan struktur informasi dari 
           id: "stage-8",
           title: "Pengembangan dan Penyesuaian Website",
           type: "stage",
-          tujuan: `Mengembangkan dan menyesuaikan website berdasarkan Project Context, kerangka website, desain yang telah ditentukan, dan referensi yang telah dipilih dengan bantuan AI untuk mempercepat proses development.`,
+          tujuan: `Mengembangkan dan menyesuaikan website berdasarkan Project Context, kerangka/prototype website, desain yang telah ditentukan, dan referensi yang telah dipilih dengan bantuan AI untuk mempercepat proses development.`,
           aktivitas: `• Mengembangkan struktur project React.js menggunakan Vite.
 • Menyesuaikan routing website.
 • Menyesuaikan layout utama website.
 • Mengembangkan halaman website sesuai sitemap.
-• Menyesuaikan seksi (section) berdasarkan kerangka website.
+• Menyesuaikan seksi (section) berdasarkan kerangka/prototype website.
 • Mengimplementasikan desain yang telah ditentukan sebelumnya.
 • Mengintegrasikan hasil referensi dari Stitch atau desain lainnya ke dalam project.
 • Mengembangkan komponen secara bertahap menggunakan AI.
@@ -377,7 +378,7 @@ Kembangkan dan sesuaikan halaman [Nama Halaman] menggunakan React.js, Vite, dan 
 Gunakan Project Context, struktur website, dan design direction yang telah ditentukan sebelumnya sebagai acuan utama.
 Pastikan desain konsisten, responsive, mudah dipelihara, dan mengikuti standar modern website development.`,
               hasil: {
-                before: { text: "Project Context, kerangka website, dan Style Guide dari tahap sebelumnya", image: null },
+                before: { text: "Project Context, kerangka/prototype website, dan Style Guide dari tahap sebelumnya", image: null },
                 after: { text: "Source code project React.js lengkap yang mengimplementasikan seluruh halaman, seksi, navigasi, dan fitur utama", image: null }
               }
             },
@@ -388,7 +389,7 @@ Kembangkan dan sesuaikan seksi [Nama Section] untuk website ini menggunakan Reac
 Sesuaikan dengan design direction yang telah ditentukan sebelumnya.
 Pastikan layout rapi, visual hierarchy jelas, responsive, dan mudah dikembangkan pada tahap berikutnya.`,
               hasil: {
-                before: { text: "Project Context, kerangka website, dan Style Guide dari tahap sebelumnya", image: null },
+                before: { text: "Project Context, kerangka/prototype website, dan Style Guide dari tahap sebelumnya", image: null },
                 after: { text: "Source code project React.js lengkap yang mengimplementasikan seluruh halaman, seksi, navigasi, dan fitur utama", image: null }
               }
             },
@@ -399,7 +400,7 @@ Saya akan memberikan source code project React.js serta file HTML hasil export d
 Analisis struktur HTML tersebut dan sesuaikan tampilan website yang sedang dikembangkan agar semirip mungkin dengan desain pada file HTML.
 Sesuaikan layout, warna, typography, spacing, komponen UI, dan responsive behavior tanpa merusak struktur project yang sudah ada.`,
               hasil: {
-                before: { text: "Project Context, kerangka website, dan Style Guide dari tahap sebelumnya", image: null },
+                before: { text: "Project Context, kerangka/prototype website, dan Style Guide dari tahap sebelumnya", image: null },
                 after: { text: "Source code project React.js lengkap yang mengimplementasikan seluruh halaman, seksi, navigasi, dan fitur utama", image: null }
               }
             },
@@ -409,7 +410,7 @@ Sesuaikan layout, warna, typography, spacing, komponen UI, dan responsive behavi
 Integrasikan dan kembangkan fitur [Nama Fitur] ke dalam website yang sedang disesuaikan.
 Pastikan fitur terintegrasi dengan struktur project yang sudah ada, memiliki performa yang baik, responsive, mudah digunakan, dan sesuai dengan kebutuhan website.`,
               hasil: {
-                before: { text: "Project Context, kerangka website, dan Style Guide dari tahap sebelumnya", image: null },
+                before: { text: "Project Context, kerangka/prototype website, dan Style Guide dari tahap sebelumnya", image: null },
                 after: { text: "Source code project React.js lengkap yang mengimplementasikan seluruh halaman, seksi, navigasi, dan fitur utama", image: null }
               }
             },
@@ -420,7 +421,7 @@ Saat mengembangkan atau menyesuaikan kode, gunakan struktur yang rapi, mudah dip
 Setiap fungsi JavaScript wajib memiliki komentar deskriptif di atas deklarasi fungsi yang menjelaskan tujuan fungsi tersebut.
 Tambahkan komentar singkat pada bagian kode yang penting untuk membantu proses maintenance dan pengembangan di masa depan.`,
               hasil: {
-                before: { text: "Project Context, kerangka website, dan Style Guide dari tahap sebelumnya", image: null },
+                before: { text: "Project Context, kerangka/prototype website, dan Style Guide dari tahap sebelumnya", image: null },
                 after: { text: "Source code project React.js lengkap yang mengimplementasikan seluruh halaman, seksi, navigasi, dan fitur utama", image: null }
               }
             }

@@ -158,6 +158,19 @@
       transition: all 0.3s;
     }
 
+    /* Efek animasi hamburger menjadi bentuk silang (X) ketika aktif */
+    .hamburger.active span:nth-child(1) {
+      transform: translateY(0.8rem) rotate(45deg); /* Menggeser dan memutar garis atas */
+    }
+
+    .hamburger.active span:nth-child(2) {
+      opacity: 0; /* Menyembunyikan garis tengah */
+    }
+
+    .hamburger.active span:nth-child(3) {
+      transform: translateY(-0.8rem) rotate(-45deg); /* Menggeser dan memutar garis bawah */
+    }
+
     /* ==========================================================================
        4. SEKSI HERO (Dua Kolom Responsif)
        ========================================================================== */
@@ -239,7 +252,22 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 3rem;
+      gap: 4rem; /* Diperbesar sedikit agar ruang garis konektor lebih lega */
+      position: relative; /* Menjadi jangkar posisi absolut bagi garis penghubung */
+    }
+
+    /* Garis konektor vertikal utama dari Halaman Utama ke percabangan */
+    .sitemap-visual::after {
+      content: "";
+      position: absolute;
+      top: 8.6rem; /* Tepat di batas bawah kotak root node */
+      left: 50%;
+      transform: translateX(-50%);
+      width: 2px;
+      height: 2rem; /* Panjang garis menghubungkan ke garis horizontal */
+      background-color: var(--wireframe-border);
+      z-index: 1;
+      display: none; /* Disembunyikan di mobile agar layout tidak rusak */
     }
 
     .sitemap-node {
@@ -264,7 +292,7 @@
     .sitemap-branches::before {
       content: "";
       position: absolute;
-      top: -1.5rem;
+      top: -2rem; /* Menyesuaikan dengan gap baru agar pas di tengah */
       left: 50%;
       transform: translateX(-50%);
       width: 80%;
@@ -459,6 +487,28 @@
     @media (min-width: 769px) {
       .sitemap-branches::before {
         display: block; /* Tampilkan garis hubung sitemap hanya pada desktop */
+      }
+
+      .sitemap-visual::after {
+        display: block; /* Tampilkan garis konektor vertikal utama hanya pada desktop */
+      }
+
+      /* Membuat sitemap-node di dalam cabang memiliki posisi relatif agar ::before berfungsi */
+      .sitemap-branches .sitemap-node {
+        position: relative;
+      }
+
+      /* Garis konektor vertikal cabang kecil untuk menghubungkan ke masing-masing box */
+      .sitemap-branches .sitemap-node::before {
+        content: "";
+        position: absolute;
+        top: -2rem; /* Menarik ke atas menuju garis horizontal */
+        left: 50%;
+        transform: translateX(-50%);
+        width: 2px;
+        height: 2rem;
+        background-color: var(--wireframe-border);
+        z-index: 1;
       }
     }
   </style>
@@ -677,6 +727,7 @@
       
       // Mengambil referensi elemen DOM tombol menu hamburger
       const tombolMenu = document.getElementById("tombolMenu");
+      
       // Mengambil referensi elemen DOM container daftar link navigasi
       const menuNavigasi = document.getElementById("menuNavigasi");
 
@@ -687,6 +738,39 @@
         // Melakukan toggle kelas 'active' pada tombol hamburger untuk animasi rotasi garis
         tombolMenu.classList.toggle("active");
       });
+
+      // Menutup menu navigasi ketika salah satu tautan menu di-klik di mobile view
+      const tautanMenu = menuNavigasi.querySelectorAll("a");
+      // Iterasi untuk setiap elemen tautan navigasi
+      tautanMenu.forEach(function (tautan) {
+        // Menambahkan listener klik pada setiap tautan
+        tautan.addEventListener("click", function () {
+          // Menghapus kelas active pada menu navigasi
+          menuNavigasi.classList.remove("active");
+          // Menghapus kelas active pada tombol hamburger
+          tombolMenu.classList.remove("active");
+        });
+      });
+
+      // Menangani submit formulir kontak dengan simulasi feedback interaktif
+      const formKontak = document.querySelector(".contact-form");
+      // Memastikan elemen formulir kontak tersedia di halaman
+      if (formKontak) {
+        // Menambahkan event listener saat formulir dikirim
+        formKontak.addEventListener("submit", function (event) {
+          // Mencegah perilaku default browser melakukan reload halaman
+          event.preventDefault();
+          
+          // Mengambil nilai input nama untuk personalisasi pesan feedback
+          const namaKlien = document.getElementById("inputNama").value;
+          
+          // Menampilkan dialog alert sebagai konfirmasi pengiriman pengajuan
+          alert(`Terima kasih, ${namaKlien}! Rencana proyek Anda berhasil dikirim (Simulasi Wireframe).`);
+          
+          // Mengosongkan kembali seluruh kolom input formulir
+          formKontak.reset();
+        });
+      }
       
     });
   </script>
